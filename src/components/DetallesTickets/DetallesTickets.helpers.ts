@@ -7,6 +7,11 @@ export const hasRecatRole = (r?: string) => {
   return v === "administrador" || v === "tecnico" || v === "técnico";
 };
 
+export const hasReasignRole = (r?: string) => {
+  const v = (r ?? "").trim().toLowerCase();
+  return v === "administrador";
+};
+
 const getFileExtension = (value?: string) => {
   if (!value) return "";
   const cleanValue = value.split("?")[0].split("#")[0];

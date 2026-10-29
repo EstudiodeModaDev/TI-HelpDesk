@@ -24,6 +24,7 @@ function Row({
 type CaseInfoGridProps = {
   ticket: Ticket;
   canRecategorizar: boolean;
+  canReasingar: boolean;
   onOpenCategoria: () => void;
   onOpenObservador: () => void;
   onOpenResolutor: () => void;
@@ -36,7 +37,8 @@ export default function CaseInfoGrid({
   onOpenCategoria,
   onOpenObservador,
   onOpenResolutor,
-  onOpenFuente
+  onOpenFuente,
+  canReasingar
 }: CaseInfoGridProps) {
   const categoria = [ticket.Categoria, ticket.SubCategoria, ticket.Articulo]
     .filter(Boolean)
@@ -103,7 +105,7 @@ export default function CaseInfoGrid({
         <div className="cd-people-item">
           <div className="cd-people-label">Resolutor</div>
           <div className="cd-people-value">
-            {canRecategorizar ? (
+            {canReasingar ? (
               <button type="button" className="as-text" onClick={onOpenResolutor}>
                 <Trunc text={ticket.Nombreresolutor || "-----------"} lines={1} maxLenght={30} />
               </button>

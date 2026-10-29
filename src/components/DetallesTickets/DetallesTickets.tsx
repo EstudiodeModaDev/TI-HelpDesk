@@ -9,7 +9,7 @@ import { MensajesModal } from "./Modals/Messages/Mensajes";
 import { useTicketsAttachments, type TicketAttachment } from "../../Funcionalidades/Tickets/AttachmentsTickets";
 import TicketsAsociados from "./TicketsRelacionados/Relacionados";
 import TimeCounter from "../TimeCounter/TimeCounter";
-import { hasRecatRole, getPreviewKind } from "./DetallesTickets.helpers";
+import { hasRecatRole, getPreviewKind, hasReasignRole } from "./DetallesTickets.helpers";
 import CaseHeader from "./CaseHeader";
 import CaseInfoGrid from "./CaseInfoGrid";
 import CaseAttachments from "./CaseAttachments";
@@ -46,6 +46,7 @@ export function CaseDetail({ ticket, onVolver, role, onDocumentar }: Props) {
   const [activeModal, setActiveModal] = React.useState<ActiveModal>(null);
 
   const canRecategorizar = hasRecatRole(role);
+  const canReasignar = hasReasignRole(role)
   const isDisponibilidadTicket = String(selected?.Fuente ?? "").trim().toLowerCase() === "disponibilidad";
 
   // Al cambiar de ID de ticket (no en cada refetch), oculta los paneles abiertos.
@@ -149,8 +150,10 @@ export function CaseDetail({ ticket, onVolver, role, onDocumentar }: Props) {
         canRecategorizar={canRecategorizar}
         onOpenCategoria={() => setActiveModal("recategorizar")}
         onOpenObservador={() => setActiveModal("observador")}
-        onOpenResolutor={() => setActiveModal("reasignar")} 
-        onOpenFuente={() => setActiveModal("fuente")}      />
+        onOpenResolutor={() => setActiveModal("reasignar")}
+        onOpenFuente={() => setActiveModal("fuente")} 
+        canReasingar={canReasignar}      
+      />
 
       {isDisponibilidadTicket && (
         <div className="seccion">
