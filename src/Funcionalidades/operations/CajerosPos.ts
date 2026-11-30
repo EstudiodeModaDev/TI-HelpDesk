@@ -9,6 +9,7 @@ import { norm } from "../../utils/Commons";
 import type { TicketsRepository } from "../../repositories/TicketsRepository/TicketRepository";
 import type { LogDTO } from "../../Models/DTO/Log";
 import type { LogRepository } from "../../repositories/LogRepository/LogRespository";
+import { origenDe } from "../Tickets/utils/categorizarTickets";
 
 type Svc = {
   Tickets?: TicketsRepository;
@@ -23,7 +24,7 @@ export function useCajerosPOS(services: Svc) {
   const { Tickets, Logs } = services; 
   const { account } = useAuth();
 
-  const [state, setState] = useState<FormStateCajeros>({Cedula: "", CO: "", Compañia: "", CorreoTercero: account?.username!, solicitante: account?.name!, usuario: "",});
+  const [state, setState] = useState<FormStateCajeros>({Cedula: "", CO: "", Compañia: "", CorreoTercero: account?.username ?? "", solicitante: account?.name!, usuario: "",});
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
 
@@ -72,6 +73,7 @@ export function useCajerosPOS(services: Svc) {
         CorreoSolicitante: state.CorreoTercero,
         Estadodesolicitud: "Cerrado",
         ANS: "ANS 3",
+        tipo_solicitud: origenDe(state.solicitante)
       };
 
       let createdId: string | number = "";

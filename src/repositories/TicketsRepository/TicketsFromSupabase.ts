@@ -364,6 +364,7 @@ export class SupabaseTicketRepository implements TicketsRepository {
       MinutosTotales: bdModel.MinutosTotales,
       AsuntoTicket: bdModel.ticket_solvi_titulo,
       Title: bdModel.ticket_solvi_titulo,
+      tipo_solicitud: bdModel.tipo_solicitud
     };
 
     return toRetun;
