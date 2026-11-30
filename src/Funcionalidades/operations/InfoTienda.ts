@@ -94,28 +94,28 @@ import type { SociedadesService } from "../../Services/Sociedades.service";
 
 export function useInfoInternetTiendas(InfoInternetSvc: InternetTiendasService, CompaniesSvc: SociedadesService) {
   const [allRows, setAllRows] = React.useState<InfoInternetTienda[]>([]);
-  const [rows, setRows] = React.useState<InfoInternetTienda[]>([]);
+const [ciudad, setCiudad] = React.useState("");
+const [operador, setOperador] = React.useState("");
+const [comparte, setComparte] = React.useState("");
+const [pageIndex, setPageIndex] = React.useState(1);
+const [pageSize, setPageSize] = React.useState(15);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [query, setQuery] = React.useState("");
 
   const norm = React.useCallback((s: unknown) => {return String(s ?? "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");}, []);
-
-  const applyClientFilter = React.useCallback((qRaw: string, base: InfoInternetTienda[]) => {
-      const q = norm(qRaw);
-
-      if (q.length < 2) return base;
-
-      return base.filter((r) => {
-        return (
-          norm(r.Tienda).includes(q) ||
-          norm(r.Correo).includes(q) ||
-          norm(r.Identificador).includes(q)
-        );
-      });
-    },
-    [norm]
+const rows = React.useMemo(() => {
+  const q = norm(query);
+  return allRows.filter((r) =>
+    (q.length < 2 ||
+      norm(r.Tienda).includes(q) ||
+      norm(r.Correo).includes(q) ||
+      norm(r.Identificador).includes(q)) &&
+    (!ciudad || r.Ciudad === ciudad) &&
+    (!operador || r.Proveedor === operador) &&
+    (!comparte || r.Comparte === comparte)
   );
+}, [allRows, query, ciudad, operador, comparte, norm]);
 
   const buildFilter = React.useCallback(() => {
     return { top: 5000 };
@@ -142,39 +142,53 @@ export function useInfoInternetTiendas(InfoInternetSvc: InternetTiendasService, 
         Direccion: r.DIRECCI_x00d3_N ?? "N/A",
         Local: r.Local ?? "N/A",
         Nota: r.Nota ?? "N/A",
-        ComparteCon: r.Nota ?? "N/A",
+      
         Nit: companiesMap[(r.Compa_x00f1__x00ed_a ?? "").trim()] ?? "N/A",
         Sociedad: companiesName[(r.Compa_x00f1__x00ed_a ?? "").trim()] ?? "N/A",
       }));
 
       setAllRows(view);
-      setRows(applyClientFilter(query, view));
+    
     } catch (e: any) {
       setError(e?.message ?? "Error cargando tiendas");
       setAllRows([]);
-      setRows([]);
+    
     } finally {
       setLoading(false);
     }
-  }, [InfoInternetSvc, CompaniesSvc, buildFilter, applyClientFilter, query]);
+  }, [InfoInternetSvc, CompaniesSvc, buildFilter, ]);
 
   // Re-filtra cuando cambie el query (sin llamar al servidor)
-  React.useEffect(() => {
-    setRows(applyClientFilter(query, allRows));
-  }, [query, allRows, applyClientFilter]);
+  // Opciones de los selects
+  const unicos = (vals: string[]) =>
+    [...new Set(vals.filter((v) => v && v !== "N/A"))].sort((a, b) => a.localeCompare(b));
 
-  return {
-    // datos visibles
-    rows,
-    loading,
-    error,
-    query,
+  const opciones = React.useMemo(() => ({
+    ciudades: unicos(allRows.map((r) => r.Ciudad)),
+    operadores: unicos(allRows.map((r) => r.Proveedor)),
+    comparte: unicos(allRows.map((r) => r.Comparte)),
+  }), [allRows]);
 
-    // acciones
-    setQuery,
-    loadQuery,
+  // Paginación
+  React.useEffect(() => { setPageIndex(1); }, [query, ciudad, operador, comparte, pageSize]);
 
-    // opcional: por si quieres acceder al dataset completo
-    allRows,
-  };
+  const total = rows.length;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const pageRows = rows.slice((pageIndex - 1) * pageSize, pageIndex * pageSize);
+  const rangeStart = total === 0 ? 0 : (pageIndex - 1) * pageSize + 1;
+  const rangeEnd = Math.min(pageIndex * pageSize, total);
+
+  // Limpiar filtros
+  const limpiar = React.useCallback(() => {
+    setQuery(""); setCiudad(""); setOperador(""); setComparte("");
+  }, []);
+
+return {
+  rows, pageRows, allRows, loading, error, query,
+  setQuery, loadQuery, limpiar,
+  ciudad, setCiudad, operador, setOperador, comparte, setComparte,
+  opciones,
+  pageIndex, setPageIndex, pageSize, setPageSize,
+  total, totalPages, rangeStart, rangeEnd,
+};
 }

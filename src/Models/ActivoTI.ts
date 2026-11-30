@@ -113,9 +113,10 @@ export const validarActivoTI = (
 ): ActivoTIErrors => {
   const errors: ActivoTIErrors = {};
 
-  if (!data.codigo_inventario?.trim()) {
-    errors.codigo_inventario = "El código de inventario es obligatorio";
-  }
+  // TEMPORAL: código de inventario no obligatorio
+  // if (!data.codigo_inventario?.trim()) {
+  //   errors.codigo_inventario = "El código de inventario es obligatorio";
+  // }
   if (!data.numero_serie?.trim()) {
     errors.numero_serie = "El número de serie es obligatorio";
   }

@@ -1,262 +1,745 @@
-/* =========================
-   Tokens base (mantén consistencia)
-   ========================= */
-:root{
-  --accent: #22c55e;
-  --radius: 14px;
-  --gap: 14px;
-  --pad: 16px;
-  --font: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-}
+/* ==========================================
+   DASHBOARD RESUMEN
+   Solo estilos: reorganiza el JSX existente
+   (dash-left / dash-center / dash-right) en
+   filas tipo tarjeta, sin tocar la lógica.
+   ========================================== */
 
-/* === 1) Full-bleed desde la raíz === */
-html, body, #root {
-  height: 100%;
-  width: 100%;
-  overflow: visible;
-}
+.dash--resumen {
+  /* Superficies y texto: salen del tema global (claro/oscuro) */
+  --dash-card: var(--surface);
+  --dash-ink: var(--ink);
+  --dash-muted: var(--muted);
+  --dash-line: color-mix(in oklab, var(--ink) 10%, var(--surface));
+  --dash-track: color-mix(in oklab, var(--ink) 7%, var(--surface));
 
-/* =========================
-   Dashboard: 3 columnas dentro de .msb-content
-   ========================= */
-.dash{
-  width: 100%;
+  /* Colores de estado (semánticos, iguales en ambos temas) */
+  --dash-accent: #2874c9;
+  --dash-ok: #16a34a;
+  --dash-late: #dc2626;
+  --dash-prog: #2874c9;
+  --dash-alt: #f59e0b;
+
   display: grid;
-  grid-template-columns: clamp(240px, 28vw, 320px) minmax(0,1fr) clamp(260px, 30vw, 360px);
-  column-gap: 14px;
-  row-gap: 0;
-
-  /* bloque único con fondo/borde */
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-  padding: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  padding: 0;
   box-sizing: border-box;
+  background: transparent;
+  color: var(--dash-ink);
+  align-items: stretch;
+}
+
+.dash--resumen *,
+.dash--resumen *::before,
+.dash--resumen *::after {
+  box-sizing: border-box;
+}
+
+.dash--resumen svg {
+  max-width: 100%;
+}
+
+/* Las columnas originales desaparecen como caja:
+   sus hijos se ubican directo en la grilla */
+.dash--resumen .dash-left,
+.dash--resumen .dash-center,
+.dash--resumen .dash-right {
+  display: contents;
+}
+
+.dash--resumen .dash-loading {
+  grid-column: 1 / -1;
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--dash-muted);
+  font-size: 13px;
+}
+
+/* ==========================================
+   TARJETAS
+   ========================================== */
+
+.dash--resumen .kpi-total,
+.dash--resumen .bullet-row,
+.dash--resumen .panel,
+.dash--resumen .fs,
+.dash--resumen .resolutores,
+.dash--resumen .dash-center > .cats {
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  background: var(--dash-card);
+  border: 1px solid var(--dash-line);
+  border-radius: 8px;
+}
+
+.dash--resumen h4,
+.dash--resumen .fs-title {
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--dash-line);
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--dash-ink);
+}
+
+/* ==========================================
+   FILA 1: FILTROS DE FECHA
+   ========================================== */
+
+.dash--resumen .dash-center > .center-head {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.dash--resumen .dash-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dash--resumen .dash-filters .date {
+  height: 32px;
+  margin: 0;
+  padding: 5px 9px;
+  background: var(--field-bg);
+  color: var(--dash-ink);
+  border: 1px solid var(--dash-line);
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.dash--resumen .dash-filters .date:focus {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+  border-color: var(--dash-accent);
+}
+
+/* ==========================================
+   FILA 2: INDICADORES (KPI)
+   ========================================== */
+
+.dash--resumen .dash-left > .kpi-total {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  align-items: flex-start;
+  min-height: 95px;
+}
+
+/* El donut existe en el JSX pero no se usa en esta vista */
+.dash--resumen .kpi-total > .donut {
+  display: none;
+}
+
+.dash--resumen .kpi-total__text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.dash--resumen .kpi-total .sub,
+.dash--resumen .bullet-label {
+  font-size: 10px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--dash-muted);
+}
+
+.dash--resumen .kpi-total .sub {
+  order: 1;
+}
+
+.dash--resumen .kpi-total .big,
+.dash--resumen .bullet-val {
+  font-size: 26px;
+  font-weight: 750;
+  line-height: 1;
+  color: var(--dash-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.dash--resumen .kpi-total .big {
+  order: 2;
+}
+
+/* Tarjetas A tiempo / Vencidos / En curso */
+.dash--resumen .dash-left > .bullets {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dash--resumen .bullets--barred .bullet-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 95px;
+}
+
+.dash--resumen .bullet-dot {
+  display: none;
+}
+
+.dash--resumen .bullet-label {
+  order: 1;
+}
+
+.dash--resumen .bullet-val {
+  order: 2;
+}
+
+.dash--resumen .bullet-bar {
+  order: 3;
+  width: 100%;
+  height: 4px;
+  margin-top: auto;
+  background: var(--dash-track);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.dash--resumen .bullet-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+/* ==========================================
+   FILA 3: CUMPLIMIENTO DE ANS
+   ========================================== */
+
+.dash--resumen .dash-left > .panel:nth-child(3) {
+  grid-column: 1;
+  grid-row: 3;
+  min-height: 245px;
+}
+
+.dash--resumen .gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 0 0;
+}
+
+.dash--resumen .gauge-svg {
+  display: block;
+  width: 100%;
+  max-width: 175px;
+  height: auto;
   overflow: visible;
 }
 
-/* columnas internas: SIN fondo propio (ya lo tiene .dash) */
-.dash-left, .dash-center, .dash-right{
+.dash--resumen .gauge-svg path:first-of-type {
+  stroke: var(--dash-track);
+}
+
+.dash--resumen .gauge-svg path:nth-of-type(2) {
+  stroke: var(--dash-ok);
+}
+
+.dash--resumen .gauge-txt {
+  fill: var(--dash-ink);
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.dash--resumen .gauge__labels {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 175px;
+  font-size: 10px;
+  color: var(--dash-muted);
+}
+
+/* ==========================================
+   FILA 3: CASOS DIARIOS
+   ========================================== */
+
+.dash--resumen .dash-right > .panel {
+  grid-column: 2 / -1;
+  grid-row: 3;
+  min-height: 245px;
+}
+
+/* ==========================================
+   GRÁFICAS DE COLUMNAS
+   (casos diarios y top categorías)
+   ========================================== */
+
+.dash--resumen .cats__plot {
+  position: relative;
+  width: 100%;
+  padding: 8px 4px 15px;
+}
+
+.dash--resumen .cats__bars {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 8px;
+  height: 100%;
+  overflow: hidden;
+}
+
+.dash--resumen .cats__col {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: end;
+  justify-items: center;
+  gap: 6px;
   min-width: 0;
-  padding: 12px 14px;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
+  height: 100%;
 }
 
-/* separadores sutiles entre columnas */
-.dash-center{ border-left: 1px solid var(--border); }
-.dash-right{  border-left: 1px solid var(--border); }
-
-/* paneles dentro de cada columna */
-.panel{
-  margin-top: 12px;
-  padding: 12px;
-  background: color-mix(in oklab, var(--surface) 94%, transparent);
+.dash--resumen .cats__val {
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--dash-muted);
+  font-variant-numeric: tabular-nums;
 }
 
-/* ===== Responsivo ===== */
-@media (max-width: 1100px){
-  .dash{
-    grid-template-columns: 280px minmax(0,1fr);
+.dash--resumen .cats__bar {
+  width: 100%;
+  background: var(--dash-accent);
+  border-radius: 3px 3px 0 0;
+}
+
+.dash--resumen .cats__lbl {
+  max-width: 100%;
+  font-size: 10px;
+  color: var(--dash-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dash--resumen .cats__baseline {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 14px;
+  height: 1px;
+  background: var(--dash-line);
+}
+
+/* Casos diarios: columnas más delgadas y separadas */
+.dash--resumen .dash-right > .panel .cats__plot {
+  padding: 12px 8px 16px;
+}
+
+.dash--resumen .dash-right > .panel .cats__bars {
+  gap: 14px;
+}
+
+.dash--resumen .dash-right > .panel .cats__col {
+  max-width: 85px;
+  width: 100%;
+  justify-self: center;
+}
+
+.dash--resumen .dash-right > .panel .cats__bar {
+  width: 70%;
+  max-width: 48px;
+  min-width: 8px;
+}
+
+/* ==========================================
+   FILA 4: FUENTES DE SOLICITUD
+   Leyenda (izq.) + totales (der.) se alinean
+   fila a fila para verse como una sola lista
+   ========================================== */
+
+.dash--resumen .dash-right > .fs {
+  grid-column: 1;
+  grid-row: 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  column-gap: 12px;
+}
+
+.dash--resumen .fs-title {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.dash--resumen .fs-hint {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--dash-muted);
+}
+
+.dash--resumen .fs-stack {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  width: 100%;
+  height: 10px;
+  margin-bottom: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--dash-track);
+}
+
+.dash--resumen .fs-stack__seg {
+  height: 100%;
+}
+
+.dash--resumen .fs-legend,
+.dash--resumen .fs-grid {
+  grid-row: 3;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dash--resumen .fs-legend {
+  grid-column: 1;
+}
+
+.dash--resumen .fs-grid {
+  grid-column: 2;
+}
+
+.dash--resumen .fs-legend__item,
+.dash--resumen .fs-card {
+  display: flex;
+  align-items: center;
+  height: 33px;
+  border-bottom: 1px solid var(--dash-line);
+}
+
+.dash--resumen .fs-legend__item {
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.dash--resumen .fs-legend__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* "Aplicativo" viene en blanco desde el JSX y no se ve:
+   se reemplaza por un color visible */
+.dash--resumen .fs-legend__dot[style*="255, 255, 255"],
+.dash--resumen .fs-stack__seg[style*="255, 255, 255"] {
+  background-color: var(--dash-alt) !important;
+}
+
+.dash--resumen .fs-legend__label {
+  color: var(--dash-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dash--resumen .fs-card {
+  justify-content: flex-end;
+}
+
+.dash--resumen .fs-card__value {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dash-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* El nombre ya está en la leyenda */
+.dash--resumen .fs-card__label {
+  display: none;
+}
+
+/* ==========================================
+   FILA 4: TOP 5 CATEGORÍAS
+   El título va encima de la tarjeta (misma celda)
+   ========================================== */
+
+.dash--resumen .dash-center > .cats__title {
+  grid-column: 2 / 4;
+  grid-row: 4;
+  align-self: start;
+  z-index: 1;
+  margin: 14px 14px 0;
+  pointer-events: none;
+}
+
+.dash--resumen .dash-center > .cats {
+  grid-column: 2 / 4;
+  grid-row: 4;
+  padding-top: 54px;
+}
+
+/* ==========================================
+   FILA 4: RESOLUTORES
+   ========================================== */
+
+.dash--resumen .dash-center > .resolutores {
+  grid-column: 4;
+  grid-row: 4;
+}
+
+.dash--resumen .res-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dash--resumen .res-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--dash-line);
+}
+
+.dash--resumen .res-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dash--resumen .donut.small {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.dash--resumen .donut.small circle:first-of-type {
+  stroke: var(--dash-track);
+}
+
+.dash--resumen .donut.small circle:nth-of-type(2) {
+  stroke: var(--dash-accent);
+}
+
+.dash--resumen .donut-txt {
+  fill: var(--dash-ink);
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.dash--resumen .res-meta {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.dash--resumen .res-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dash-ink);
+  overflow-wrap: anywhere;
+}
+
+.dash--resumen .res-sub,
+.dash--resumen .res-caption {
+  font-size: 10px;
+  color: var(--dash-muted);
+}
+
+.dash--resumen .res-right {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.dash--resumen .res-total {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dash-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================
+   FILA 5: TOP 5 SOLICITANTES
+   ========================================== */
+
+.dash--resumen .dash-left > .panel:nth-child(4) {
+  grid-column: 1 / -1;
+  grid-row: 5;
+}
+
+.dash--resumen .hint {
+  font-size: 12px;
+  color: var(--dash-muted);
+}
+
+.dash--resumen .topcats {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dash--resumen .topcats-row {
+  display: grid;
+  grid-template-columns: minmax(0, 180px) 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.dash--resumen .topcats-left {
+  min-width: 0;
+}
+
+.dash--resumen .topcats-name {
+  display: block;
+  font-size: 12px;
+  color: var(--dash-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dash--resumen .topcats-bar {
+  width: 100%;
+  height: 7px;
+  background: var(--dash-track);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.dash--resumen .topcats-fill {
+  height: 100%;
+  background: var(--dash-accent);
+  border-radius: 3px;
+}
+
+.dash--resumen .topcats-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dash-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================
+   RESPONSIVE - TABLETS
+   ========================================== */
+
+@media (max-width: 1100px) {
+  .dash--resumen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .dash-right{
-    border-left: 0;
-    border-top: 1px solid var(--border);
-    grid-column: 1 / -1; /* baja a segunda fila */
-  }
-}
 
-@media (max-width: 760px){
-  .dash{
+  .dash--resumen .dash-left > .bullets {
+    grid-column: 2;
     grid-template-columns: 1fr;
   }
-  .dash-center, .dash-right{
-    border-left: 0;
-    border-top: 1px solid var(--border);
+
+  .dash--resumen .bullets--barred .bullet-row {
+    min-height: 70px;
+  }
+
+  .dash--resumen .dash-right > .panel {
+    grid-column: 2;
+  }
+
+  .dash--resumen .dash-center > .cats__title,
+  .dash--resumen .dash-center > .cats {
+    grid-column: 2;
+  }
+
+  .dash--resumen .dash-center > .resolutores {
+    grid-column: 1 / -1;
+    grid-row: 5;
+  }
+
+  .dash--resumen .dash-left > .panel:nth-child(4) {
+    grid-row: 6;
   }
 }
 
-/* =========================
-   Mini componentes: donuts, gauge, bullets
-   ========================= */
+/* ==========================================
+   RESPONSIVE - MÓVILES
+   ========================================== */
 
-/* KPI donut grande */
-.kpi-total{ position: relative; display: grid; place-items: center; margin-bottom: 14px; }
-.kpi-total__text{ position: absolute; display:grid; place-items:center; }
-.kpi-total .big{ font-size: 1.8rem; font-weight: 800; line-height: 1; }
-.kpi-total .sub{ color: var(--ink); font-weight: 600; }
+@media (max-width: 650px) {
+  .dash--resumen {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-/* Donuts (grande y pequeño) */
-.donut{ display:block; }
-.donut.small{ width: 64px; height: 64px; }
-.donut-txt{
-  fill: var(--ink);
-  font-weight: 800;
-  font-size: .8rem;
-  dominant-baseline: middle;
-}
+  .dash--resumen .dash-center > .center-head,
+  .dash--resumen .dash-left > .kpi-total,
+  .dash--resumen .dash-left > .bullets,
+  .dash--resumen .dash-left > .panel:nth-child(3),
+  .dash--resumen .dash-right > .panel,
+  .dash--resumen .dash-right > .fs,
+  .dash--resumen .dash-center > .cats__title,
+  .dash--resumen .dash-center > .cats,
+  .dash--resumen .dash-center > .resolutores,
+  .dash--resumen .dash-left > .panel:nth-child(4) {
+    grid-column: 1 / -1;
+  }
 
-/* Gauge semicircular */
-.gauge{ display:grid; gap: 8px; background: var( --surface); }
-.gauge-svg{ display:block; }
-.gauge-txt{
-  fill: var(--ink);
-  font-weight: 800;
-  font-size: .9rem;
-}
-.gauge__labels{
-  display:flex; justify-content:space-between;
-  color: var(--ink); font-size: .9rem;
-}
+  .dash--resumen .dash-center > .center-head {
+    grid-row: 1;
+  }
+  .dash--resumen .dash-left > .kpi-total {
+    grid-row: 2;
+  }
+  .dash--resumen .dash-left > .bullets {
+    grid-row: 3;
+  }
+  .dash--resumen .dash-left > .panel:nth-child(3) {
+    grid-row: 4;
+  }
+  .dash--resumen .dash-right > .panel {
+    grid-row: 5;
+  }
+  .dash--resumen .dash-right > .fs {
+    grid-row: 6;
+  }
+  .dash--resumen .dash-center > .cats__title,
+  .dash--resumen .dash-center > .cats {
+    grid-row: 7;
+  }
+  .dash--resumen .dash-center > .resolutores {
+    grid-row: 8;
+  }
+  .dash--resumen .dash-left > .panel:nth-child(4) {
+    grid-row: 9;
+  }
 
-/* =========================
-   Barras de estado (A tiempo / Fuera / En curso)
-   ========================= */
-.bullets{ list-style:none; margin: 6px 0 10px; padding: 0; }
-.bullets--barred .bullet-row{
-  display:grid;
-  grid-template-columns: 12px auto 1fr auto;
-  align-items:center;
-  gap:10px;
-  padding:6px 0;
-}
-.bullet-dot{ width:10px; height:10px; border-radius:2px; display:inline-block; }
-.bullet-label{ color:var(--ink); font-weight:700; font-size:.95rem; }
-.bullet-bar{
-  height:8px; border-radius:999px; overflow:hidden;
-  background:#1f2b38;
-}
-.bullet-fill{ height:100%; border-radius:inherit; }
-.bullet-val{ color:var(--muted); font-weight:700; }
+  .dash--resumen .dash-right > .panel .cats__bars {
+    gap: 5px;
+  }
 
-/* =========================
-   Resolutores (lista)
-   ========================= */
-.res-list{ list-style:none; margin:8px 0 0; padding:0; display:grid; gap:10px; }
-.res-item{
-  display:flex; align-items:center; justify-content:space-between;
-  padding:10px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  background: color-mix(in oklab, var(--surface) 96%, transparent);
-}
-.res-left{ display:flex; align-items:center; gap:10px; }
-.res-meta{ display:grid; gap:2px; }
-.res-name{ font-weight:700; }
-.res-sub{ color:var(--muted); font-size:.85rem; }
-.res-right{ text-align:right; }
-.res-total{ font-weight:800; }
-.res-caption{ color:var(--muted); font-size:.85rem; }
+  .dash--resumen .dash-right > .panel .cats__bar {
+    max-width: 32px;
+  }
 
-/* Corrige alineación del puntito (li) que te salía a la izquierda */
-.resolutores ul{ list-style: none; padding-left: 0; }
-
-/* =========================
-   Top 5 categorías (lista con barras)
-   ========================= */
-.topcats{ list-style:none; margin:8px 0 0; padding:0; display:grid; gap:10px; }
-.topcats-row{
-  display:grid;
-  grid-template-columns: minmax(0, 160px) 1fr auto;
-  align-items:center; gap:12px;
+  .dash--resumen .topcats-row {
+    grid-template-columns: minmax(0, 100px) 1fr auto;
+    gap: 8px;
+  }
 }
-.topcats-left{ min-width:0; }
-.topcats-name{ font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.topcats-bar{
-  width:100%; height:10px; border-radius:999px; background:#1f2b38; overflow:hidden;
-}
-.topcats-fill{ height:100%; background:#1b8a96; }
-.topcats-count{ font-weight:800; }
-
-/* =========================
-   Barras verticales (categorías / casos por día)
-   ========================= */
-.cats__title{ margin: 8px 0 6px; }
-.cats__plot{
-  position:relative; padding:8px 6px 4px;
-  background: color-mix(in oklab, var(--surface) 96%, transparent);
-  border-radius:12px;
-}
-.cats__bars{
-  display:grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(28px, 1fr);
-  align-items:end;
-  gap:10px;
-  height:100%;
-}
-.cats__col{ display:grid; grid-template-rows:auto 1fr auto; align-items:end; gap:6px; }
-.cats__val{ text-align:center; font-weight:800; font-size:.85rem; color:var(--ink); }
-.cats__bar{
-  background:#1b8a96;
-  border-radius:6px 6px 2px 2px;
-  box-shadow: inset 0 -2px 0 rgba(255,255,255,.08);
-}
-.cats__lbl{
-  text-align:center; font-size:.8rem; color:var(--muted);
-  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-}
-.cats__baseline{
-  position:absolute; left:8px; right:8px; bottom:6px; height:2px;
-  background:#17707a; opacity:.55; border-radius:2px;
-}
-
-/* =========================
-   Fuentes de solicitud
-   ========================= */
-.fs-title{ margin: 0 0 8px; }
-.fs-hint{ color: var(--muted); }
-
-.fs-legend{
-  display:flex; flex-wrap:wrap; gap:10px 16px;
-  list-style:none; margin:0 0 10px; padding:0;
-}
-.fs-legend__item{ display:flex; align-items:center; gap:8px; font-weight:600; }
-.fs-legend__dot{ width:10px; height:10px; border-radius:2px; display:inline-block; }
-.fs-legend__label{ color:var(--ink); }
-
-.fs-stack{
-  display:flex; width:100%; height:18px; border-radius:999px; overflow:hidden;
-  background:#19232d; border:1px solid var(--border);
-}
-.fs-stack__seg{ height:100%; }
-
-.fs-grid{
-  display:grid; grid-template-columns: repeat(2, 1fr);
-  gap:10px; margin-top:12px;
-}
-.fs-card{
-  border:1px solid var(--border); border-radius:12px; padding:10px;
-  background: color-mix(in oklab, var(--surface) 96%, transparent);
-  display:grid; place-items:center;
-}
-.fs-card__value{ font-weight:900; font-size:1.1rem; }
-.fs-card__label{ color:var(--muted); font-weight:600; }
-
-/* =========================
-   Encabezado centro + filtros
-   ========================= */
-.center-head{
-  display:flex; align-items:center; justify-content:flex-end;
-  gap:10px; margin-bottom:8px;
-}
-.dash-filters .date{
-  background: var(--field-bg); color: var(--ink);
-  border:1px solid var(--border);
-  border-radius:10px; padding:6px 8px; height:20px;
-  margin-right: 5px;
-}
-
-/* =========================
-   Ajustes responsive finos
-   ========================= */
-@media (max-width: 1200px){
-  .fs-grid{ grid-template-columns: 1fr; }
-  .cats__bars{ grid-auto-columns: minmax(24px, 1fr); gap: 8px; }
-  .topcats-row{ grid-template-columns: minmax(0, 120px) 1fr auto; }
-}
-
-.panel, .panel * { min-width: 0; }
-svg, canvas, img { max-width: 100%; height: auto; display: block; }

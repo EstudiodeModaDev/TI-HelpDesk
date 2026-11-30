@@ -1,10 +1,9 @@
 import type * as React from "react";
 import type { DateRange } from "../../../Models/Filtros";
 import type { RelacionadorState } from "../../../Models/nuevoTicket";
-import type { SortDir, SortField,} from "../../../Models/Tickets";
+import type { SortDir, SortField } from "../../../Models/Tickets";
 import type { GraphRest } from "../../../graph/GraphRest";
 import type { TicketsRepository } from "../../../repositories/TicketsRepository/TicketRepository";
-
 
 export type UseTicketsParams = {
   graph: GraphRest;
@@ -18,7 +17,13 @@ export type TicketSort = {
   dir: SortDir;
 };
 
-export type TicketFilterMode = "En curso" | "Cerrados" | "Todos";
+export type TicketFilterMode =
+  | "En curso"
+  | "Cerrados"
+  | "Todos"
+  | "Mis asignados"
+  | "Vencidos"
+  | "Pausados";
 
 export type TicketListState = {
   me: boolean;
@@ -33,5 +38,8 @@ export type TicketListState = {
 export type TicketFormStateApi = {
   state: RelacionadorState;
   setState: React.Dispatch<React.SetStateAction<RelacionadorState>>;
-  setField: <K extends keyof RelacionadorState>(key: K, value: RelacionadorState[K]) => void;
+  setField: <K extends keyof RelacionadorState>(
+    key: K,
+    value: RelacionadorState[K],
+  ) => void;
 };

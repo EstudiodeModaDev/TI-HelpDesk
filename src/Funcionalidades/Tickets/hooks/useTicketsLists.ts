@@ -63,10 +63,23 @@ function buildTicketsFilter(params: {
 }): filterTickets | undefined {
   let filter: filterTickets = {};
 
-  if (params.filterMode === "En curso") {
-    filter.ticketStatus = ["En Atención", "Fuera de tiempo", "Pausado"];
-  } else if (params.filterMode === "Cerrados") {
-    filter.ticketStatus = ["Cerrado"];
+  switch (params.filterMode) {
+    case "En curso":
+      filter.ticketStatus = ["En Atención", "Fuera de tiempo", "Pausado"];
+      break;
+    case "Cerrados":
+      filter.ticketStatus = ["Cerrado"];
+      break;
+    case "Mis asignados":
+      filter.ticketStatus = ["En Atención", "Fuera de tiempo", "Pausado"];
+      filter.resolutor = params.userMail;
+      break;
+    case "Vencidos":
+      filter.ticketStatus = ["Fuera de tiempo"];
+      break;
+    case "Pausados":
+      filter.ticketStatus = ["Pausado"];
+      break;
   }
 
   if (params.range.from || params.range.to) {
@@ -109,6 +122,7 @@ export function useTicketsLists({
   const [hasNext, setHasNext] = React.useState(false);
   const [inProgressTickets, setInProgressTickets] = React.useState(0);
   const [outOfTimeTickets, setOutOfTimeTickets] = React.useState(0);
+  const [dueSoonTickets, setDueSoonTickets] = React.useState(0);
 
   const debouncedSearch = useDebouncedValue(search, 250);
   const primarySort = sorts[0] ?? DEFAULT_SORTS[0];
@@ -196,13 +210,17 @@ export function useTicketsLists({
         sortField: primarySort.field,
       });
 
-      const [inProgressCount, outOfTimeCount] = await Promise.all([
-        TicketsSvc.countTickets(userMail, "En Atención"),
-        TicketsSvc.countTickets(userMail, "Fuera de tiempo"),
-      ]);
+      const [inProgressCount, outOfTimeCount, dueSoonCount] = await Promise.all(
+        [
+          TicketsSvc.countTickets(null, "En Atención"),
+          TicketsSvc.countTickets(null, "Fuera de tiempo"),
+          TicketsSvc.countPorVencer(null),
+        ],
+      );
 
       setInProgressTickets(inProgressCount);
       setOutOfTimeTickets(outOfTimeCount);
+      setDueSoonTickets(dueSoonCount);
 
       if (!result.status) {
         throw new Error(result.message ?? "Error cargando tickets");
@@ -303,6 +321,7 @@ export function useTicketsLists({
     pageSize,
     setPageSize,
     pageIndex,
+    setPageIndex,
     hasNext,
     nextPage,
     prevPage,
@@ -315,6 +334,7 @@ export function useTicketsLists({
     loadAll,
     inProgressTickets,
     outOfTimeTickets,
+    dueSoonTickets,
     fuenteFilter,
     setFuenteFilter,
   };

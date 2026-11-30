@@ -3,8 +3,7 @@ import "./App.css";
 import NuevoTicketForm from "./components/NuevoTicket/NuevoTicketForm";
 import NuevoTicketUsuarioForm from "./components/NuevoTicketUsuario/NuevoTicketFormUsuario";
 import TablaTickets from "./components/Tickets/Tickets";
-import TareasPage from "./components/Tareas/Tareas";
-import Formatos from "./components/Formatos/Formatos";
+
 import InfoPage from "./components/Info/Informacion";
 import CrearPlantilla from "./components/NuevaPlantilla/NuevaPlantilla";
 import UsuariosPanel from "./components/Usuarios/Usuarios";
@@ -24,7 +23,7 @@ import type { UsuariosSPService } from "./Services/Usuarios.Service";
 import HomeIcon from "./assets/home.svg";
 import addIcon from "./assets/add.svg";
 import seeTickets from "./assets/tickets.svg";
-import tareasIcon from "./assets/tareas.svg";
+
 import filesIcon from "./assets/file.svg";
 import infoIcon from "./assets/info.svg";
 import settingsIcon from "./assets/settings.svg";
@@ -34,13 +33,13 @@ import DashBoardPage from "./components/Dashboard/DashboardPage";
 import usersIcon from "./assets/users.svg";
 import ActionsIcon from "./assets/actions.svg";
 import siesaIcon from "./assets/siesa.png";
-import storageIcon from "./assets/storage.svg";
+
 import cajerosIcon from "./assets/cajeros.svg";
 import { logout } from "./auth/msal";
 import AnnouncementsTable from "./components/TipsTable/TipsTable";
 import { useTheme } from "./Funcionalidades/auth/Theme";
 import TeamsEventForm from "./components/Ausencia/Ausencia";
-import { StoragePage } from "./components/Storage/StoragePage";
+
 // import { PrestamosPage } from "./components/Loans/PretamosPage";
 
 import loanImage from "./assets/device.svg";
@@ -124,14 +123,7 @@ const NAV: MenuItem[] = [
     to: <TablaTickets />,
     autocollapse: true,
   },
-  {
-    id: "task",
-    label: "Tareas",
-    icon: <img src={tareasIcon} alt="" className="sb-icon" />,
-    to: <TareasPage />,
-    roles: ["Administrador", "Tecnico", "Listo"],
-    autocollapse: true,
-  },
+
   {
     id: "act",
     label: "Activos",
@@ -168,13 +160,7 @@ const NAV: MenuItem[] = [
       },
     ],
   },
-  {
-    id: "formatos",
-    label: "Formatos",
-    icon: <img src={filesIcon} alt="" className="sb-icon" />,
-    to: <Formatos />,
-    roles: ["Administrador", "Listo"],
-  },
+
   {
     id: "info",
     label: "Información",
@@ -182,21 +168,7 @@ const NAV: MenuItem[] = [
     to: <InfoPage />,
     roles: ["Administrador", "Tecnico", "Listo"],
   },
-  {
-    id: "storage",
-    label: "Almacenamiento",
-    icon: <img src={storageIcon} alt="" className="sb-icon" />,
-    to: <StoragePage />,
-    roles: ["Administrador", "Listo"],
-  },
 
-  // {
-  //   id: "loan",
-  //   label: "Prestamos",
-  //   icon: <img src={loanImage} alt="" className="sb-icon" />,
-  //   to: <PrestamosPage />,
-  //   roles: ["Administrador", "Listo", "Tecnico"],
-  // },
   {
     id: "admin",
     label: "Administración",
