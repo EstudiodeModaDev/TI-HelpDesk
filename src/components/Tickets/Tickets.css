@@ -4,58 +4,61 @@
    ========================================================= */
 
 /* --------- Contenedor principal --------- */
-.tabla-tickets{
+.tabla-tickets {
   /* alias a tokens de la app (con fallback suave) */
-  --card:      var(--surface, #fff);
-  --ink:       var(--ink, #0f172a);
-  --muted:     var(--muted, #64748b);
-  --bd:        var(--border, #e5e7eb);
+  --card: var(--surface, #fff);
+  --ink: var(--ink, #0f172a);
+  --muted: var(--muted, #64748b);
+  --bd: var(--border, #e5e7eb);
   --bd-strong: var(--bd-strong, color-mix(in oklab, var(--bd) 75%, black));
-  --shadow:    var(--shadow, 0 10px 30px rgba(0,0,0,.08));
-  --radius:    var(--radius, 14px);
-  --pad:       clamp(10px, 2vw, 16px);
-  --gap:       clamp(10px, 1.8vw, 14px);
-  --ring:      var(--ring, color-mix(in oklab, var(--primary, #3b82f6) 25%, transparent));
+  --shadow: var(--shadow, 0 10px 30px rgba(0, 0, 0, 0.08));
+  --radius: var(--radius, 14px);
+  --pad: clamp(10px, 2vw, 16px);
+  --gap: clamp(10px, 1.8vw, 14px);
+  --ring: var(
+    --ring,
+    color-mix(in oklab, var(--primary, #3b82f6) 25%, transparent)
+  );
   --radius: 15px;
 
   color: var(--ink);
 }
 
 /* Si marcas data-force-light, reinterpreta tokens para modo claro */
-.tabla-tickets[data-force-light]{
+.tabla-tickets[data-force-light] {
   --card: var(--surface, #fff);
-  --ink:  var(--ink, #0f172a);
-  --muted:var(--muted, #64748b);
-  --bd:   var(--border, #e5e7eb);
+  --ink: var(--ink, #0f172a);
+  --muted: var(--muted, #64748b);
+  --bd: var(--border, #e5e7eb);
 }
 
 /* --------- Wrapper tabla (scroll horizontal cómodo) --------- */
-.tabla-tickets .table-wrap{
+.tabla-tickets .table-wrap {
   background: var(--card);
   border: 1px solid var(--bd);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: var(--pad);
-  overflow-x: auto;              /* 🔑 no se “rompe” en pantallas estrechas */
+  overflow-x: auto; /* 🔑 no se “rompe” en pantallas estrechas */
   scrollbar-gutter: stable both-edges;
 }
 
 /* --------- Filtros superiores --------- */
-.tickets-filtros{
-  display: grid;
-  grid-template-columns: 1.2fr max-content repeat(3, max-content) 1fr;
+.tickets-filtros {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--gap);
-  background: color-mix(in oklab, var(--card) 96%, transparent);
+  gap: 8px;
+  background: var(--card);
   border: 1px solid var(--bd);
   border-radius: var(--radius);
   padding: var(--pad);
   margin-bottom: var(--gap);
-  overflow: hidden;
 }
+
 .tickets-filtros input[type="text"],
 .tickets-filtros input[type="date"],
-.tickets-filtros select{
+.tickets-filtros select {
   appearance: none;
   background: color-mix(in oklab, var(--card) 98%, transparent);
   color: var(--ink);
@@ -63,30 +66,93 @@
   border-radius: calc(var(--radius) - 6px);
   padding: 10px 12px;
   min-width: 0;
-  box-shadow: 0 1px 0 rgba(0,0,0,.02) inset;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02) inset;
 }
-.tickets-filtros input::placeholder{ color: color-mix(in oklab, var(--muted) 85%, transparent); }
-.tickets-filtros span{ color: var(--muted); user-select: none; }
+.tickets-filtros input::placeholder {
+  color: color-mix(in oklab, var(--muted) 85%, transparent);
+}
+.tickets-filtros span {
+  color: var(--muted);
+  user-select: none;
+}
 
 /* enfoque accesible */
 .tickets-filtros input:focus,
-.tickets-filtros select:focus{
+.tickets-filtros select:focus {
   outline: none;
   border-color: var(--bd-strong);
   box-shadow: 0 0 0 4px var(--ring);
 }
 
+/* buscador con ícono */
+.tickets-filtros__search {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--bd);
+  border-radius: calc(var(--radius) - 6px);
+  background: var(--card);
+}
+.tickets-filtros__search input[type="text"] {
+  flex: 1;
+  border: none;
+  padding: 10px 0;
+  box-shadow: none;
+  background: transparent;
+}
+.tickets-filtros__search:focus-within {
+  border-color: var(--bd-strong);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+.tickets-filtros__search input:focus {
+  box-shadow: none;
+}
+
+/* rango de fechas en una sola caja */
+.tickets-filtros__range {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+  border: 1px solid var(--bd);
+  border-radius: calc(var(--radius) - 6px);
+}
+.tickets-filtros__range input[type="date"] {
+  border: none;
+  box-shadow: none;
+  padding: 9px 6px;
+}
+
+/* botón limpiar */
+.tickets-filtros__clear {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 0.88rem;
+  cursor: pointer;
+  padding: 8px;
+}
+.tickets-filtros__clear:hover {
+  color: var(--ink);
+}
+.tickets-filtros__clear:focus-visible {
+  outline: 3px solid var(--ring);
+  border-radius: 6px;
+}
+
 /* --------- Tabla --------- */
-.tabla-tickets table{
+.tabla-tickets table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  table-layout: fixed;         /* celdas estables */
-  min-width: 860px;            /* cabe todo sin romper; el wrap hace scroll */
+  table-layout: fixed; /* celdas estables */
+  min-width: 860px; /* cabe todo sin romper; el wrap hace scroll */
 }
 
 /* Cabezera sticky para tablas largas */
-.tabla-tickets thead th{
+.tabla-tickets thead th {
   position: sticky;
   top: 0;
   z-index: 1;
@@ -94,22 +160,22 @@
   color: var(--ink);
   text-align: left;
   font-weight: 700;
-  letter-spacing: .01em;
+  letter-spacing: 0.01em;
   border-bottom: 1px solid var(--bd);
   padding: 12px;
   white-space: nowrap;
 }
 
 /* Indicador de “clickable” para columnas ordenables (role="button") */
-.tabla-tickets thead th[role="button"]{
+.tabla-tickets thead th[role="button"] {
   cursor: pointer;
 }
-.tabla-tickets thead th[role="button"]:hover{
+.tabla-tickets thead th[role="button"]:hover {
   background: color-mix(in oklab, var(--card) 92%, transparent);
 }
 
 /* Filas */
-.tabla-tickets tbody td{
+.tabla-tickets tbody td {
   border-bottom: 1px solid var(--bd);
   padding: 12px;
   color: var(--ink);
@@ -119,20 +185,24 @@
 }
 
 /* Zebra + hover */
-.tabla-tickets tbody tr:nth-child(odd){
+.tabla-tickets tbody tr:nth-child(odd) {
   background: color-mix(in oklab, var(--card) 98%, transparent);
 }
-.tabla-tickets tbody tr:hover{
+.tabla-tickets tbody tr:hover {
   background: color-mix(in oklab, gray 15%, transparent);
 }
 
-.tabla-tickets th:nth-child(1), .tc-wrap td:nth-child(1),.tabla-tickets th:nth-child(7), .tc-wrap td:nth-child(7){
-  width: 5ch;            /* columnas compactas */
+.tc-wrap td:nth-child(1),
+.tabla-tickets th:nth-child(7),
+.tc-wrap td:nth-child(7) {
+  width: 5ch; /* columnas compactas */
   max-width: 5ch;
 }
 
-.tabla-tickets th:nth-child(5), .tc-wrap td:nth-child(5),.tabla-tickets th:nth-child(6), .tc-wrap td:nth-child(6){
-  width: 13ch;            /* columnas compactas */
+.tc-wrap td:nth-child(5),
+.tabla-tickets th:nth-child(6),
+.tc-wrap td:nth-child(6) {
+  width: 13ch; /* columnas compactas */
   max-width: 13ch;
   text-align: center;
   align-items: center;
@@ -140,17 +210,17 @@
 }
 
 /* Clickable rows (accesible) */
-.tabla-tickets tbody tr{
-  transition: background .15s ease;
+.tabla-tickets tbody tr {
+  transition: background 0.15s ease;
 }
-.tabla-tickets tbody tr:focus-within{
+.tabla-tickets tbody tr:focus-within {
   outline: none;
   background: color-mix(in oklab, var(--card) 88%, transparent);
   box-shadow: 0 0 0 4px var(--ring) inset;
 }
 
 /* Columna “Estado” con circulito */
-.estado-circulo{
+.estado-circulo {
   display: inline-block;
   width: 14px;
   height: 14px;
@@ -161,21 +231,45 @@
 }
 
 /* --------- Paginación --------- */
-.paginacion{
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: max-content;
+
+.paginacion {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   margin-top: var(--gap);
   padding-top: var(--gap);
   border-top: 1px solid var(--bd);
   color: var(--muted);
+  font-size: 0.88rem;
 }
-.paginacion > span{
-  font-weight: 700; color: var(--ink);
+.paginacion__info b {
+  color: var(--ink);
 }
-.paginacion button{
+.paginacion__size {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.paginacion__pages {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.paginacion__pages button {
+  min-width: 34px;
+  padding: 6px 10px;
+}
+.paginacion__pages button.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-ink);
+}
+.paginacion__dots {
+  padding: 0 4px;
+}
+.paginacion button {
   background: color-mix(in oklab, var(--card) 94%, transparent);
   color: var(--ink);
   border: 1px solid var(--bd);
@@ -183,13 +277,14 @@
   padding: 8px 12px;
   font-weight: 600;
 }
-.paginacion button:hover:enabled{
+.paginacion button:hover:enabled {
   background: color-mix(in oklab, var(--card) 88%, transparent);
 }
-.paginacion button:disabled{
-  opacity: .5; cursor: not-allowed;
+.paginacion button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
-.paginacion select{
+.paginacion select {
   background: color-mix(in oklab, var(--card) 96%, transparent);
   color: var(--ink);
   border: 1px solid var(--bd);
@@ -198,41 +293,282 @@
 }
 
 /* --------- Estados de la vista (loading / error / vacío) --------- */
-.tabla-tickets p{
+.tabla-tickets p {
   margin: 8px 0;
   color: var(--muted);
 }
-.tabla-tickets p strong{ color: var(--ink); }
+.tabla-tickets p strong {
+  color: var(--ink);
+}
 
 /* =========================================================
    RESPONSIVE / ADAPTATIVO
    ========================================================= */
 
-/* 1) Filtros se reacomodan en pantallas medianas */
-@container (max-width: 1100px){
-  .tickets-filtros{
-    grid-template-columns: 1fr 1fr;
-    grid-auto-rows: minmax(40px, auto);
-  }
-  .tickets-filtros span{ display: none; } /* ocultamos el “→” si no hay espacio */
-}
-
-/* 2) Filtros en una sola columna en pantallas estrechas */
-@container (max-width: 640px){
-  .tickets-filtros{
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-}
-
 /* 3) Tabla: reduce padding en celdas cuando el viewport es angosto
    (el overflow-x del .table-wrap asegura el scroll horizontal) */
-@media (max-width: 720px){
+@media (max-width: 720px) {
   .tabla-tickets thead th,
-  .tabla-tickets tbody td{ padding: 10px 8px; }
+  .tabla-tickets tbody td {
+    padding: 10px 8px;
+  }
 }
 
 /* 4) Mejoras de accesibilidad / motion */
-@media (prefers-reduced-motion: reduce){
-  .tabla-tickets tbody tr{ transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .tabla-tickets tbody tr {
+    transition: none;
+  }
+}
+
+/* --------- Encabezado de la página --------- */
+.tickets-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--gap);
+  margin-bottom: var(--gap);
+}
+.tickets-header__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.tickets-header__badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--primary) 35%, transparent);
+}
+.tickets-header__subtitle {
+  margin: 4px 0 0;
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.tickets-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tickets-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--bd);
+}
+.tickets-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.tickets-btn--primary {
+  background: var(--primary);
+  color: var(--primary-ink);
+  border-color: var(--primary);
+}
+.tickets-btn--primary:hover {
+  filter: brightness(1.08);
+}
+.tickets-btn:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+/* --------- Tarjetas KPI --------- */
+.tickets-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--gap);
+  margin-bottom: var(--gap);
+}
+.tickets-kpi {
+  --kpi: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--pad);
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: var(--radius);
+}
+.tickets-kpi--ok {
+  --kpi: color-mix(in oklab, var(--brand-500) 85%, var(--ink));
+}
+.tickets-kpi--warn {
+  --kpi: color-mix(in oklab, orange 70%, var(--ink));
+}
+.tickets-kpi--danger {
+  --kpi: color-mix(in oklab, crimson 80%, var(--ink));
+}
+
+.tickets-kpi__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.tickets-kpi__tag {
+  font-style: normal;
+  text-transform: none;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: var(--kpi);
+  background: color-mix(in oklab, var(--kpi) 12%, transparent);
+}
+.tickets-kpi__value {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--kpi);
+}
+.tickets-kpi__foot {
+  padding-top: 6px;
+  border-top: 1px solid var(--bd);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+/* --------- Pestañas --------- */
+.tickets-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--bd);
+  margin-bottom: var(--gap);
+}
+.tickets-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tickets-tab:hover {
+  color: var(--ink);
+}
+.tickets-tab.is-active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  font-weight: 600;
+}
+.tickets-tab:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: -3px;
+}
+.tickets-tab__count {
+  font-size: 0.75rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ink) 8%, transparent);
+  color: var(--ink);
+}
+.tickets-tab.is-active .tickets-tab__count {
+  background: color-mix(in oklab, var(--primary) 14%, transparent);
+  color: var(--primary);
+}
+.tickets-tab__count.is-danger {
+  background: color-mix(in oklab, crimson 14%, transparent);
+  color: color-mix(in oklab, crimson 80%, var(--ink));
+}
+
+/* --------- Tabla: celdas --------- */
+.tabla-tickets thead th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.tabla-tickets th:nth-child(1) {
+  width: 8ch;
+}
+.tabla-tickets th:nth-child(2) {
+  width: 34%;
+}
+.tabla-tickets th:nth-child(5),
+.tabla-tickets th:nth-child(6) {
+  width: 15ch;
+}
+.tabla-tickets th:nth-child(7) {
+  width: 8ch;
+}
+
+.tickets-td-id {
+  color: var(--primary);
+  font-weight: 600;
+}
+.tickets-td-fecha {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+
+.tickets-cell__main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tickets-cell__main > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tickets-cell__sub {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tickets-badge {
+  flex: none;
+  font-style: normal;
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--bd);
+  color: var(--muted);
+}
+
+.tickets-resolutor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.tickets-resolutor > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tickets-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 14%, transparent);
 }

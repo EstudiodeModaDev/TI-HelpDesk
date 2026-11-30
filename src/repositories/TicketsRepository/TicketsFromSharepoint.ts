@@ -23,7 +23,11 @@ export class TicketsService implements TicketsRepository {
     this.sitePath = sitePath.startsWith('/') ? sitePath : `/${sitePath}`;
     this.listName = listName;
   }
-  countTickets(resolutorMail: string, status: "En Atención" | "Fuera de tiempo"): Promise<number> {
+  countPorVencer(resolutorMail: string | null): Promise<number> {
+    console.log(resolutorMail)
+    throw new Error("Method not implemented.");
+  }
+  countTickets(resolutorMail: string | null, status: "En Atención" | "Fuera de tiempo"): Promise<number> {
     console.log(resolutorMail, " ", status)
     throw new Error("Method not implemented.");
   }

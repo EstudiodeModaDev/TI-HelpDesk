@@ -6,12 +6,19 @@ import Recategorizar from "./Modals/Recategorizar";
 import Reasignar from "./Modals/Reasignar";
 import AsignarObservador from "./Modals/Observador";
 import { MensajesModal } from "./Modals/Messages/Mensajes";
-import { useTicketsAttachments, type TicketAttachment } from "../../Funcionalidades/Tickets/AttachmentsTickets";
+import {
+  useTicketsAttachments,
+  type TicketAttachment,
+} from "../../Funcionalidades/Tickets/AttachmentsTickets";
 import TicketsAsociados from "./TicketsRelacionados/Relacionados";
 import TimeCounter from "../TimeCounter/TimeCounter";
-import { hasRecatRole, getPreviewKind, hasReasignRole } from "./DetallesTickets.helpers";
+import {
+  hasRecatRole,
+  getPreviewKind,
+  hasReasignRole,
+} from "./DetallesTickets.helpers";
 import CaseHeader from "./CaseHeader";
-import CaseInfoGrid from "./CaseInfoGrid";
+import CaseInfoGrid, { CaseDescription } from "./CaseInfoGrid";
 import CaseAttachments from "./CaseAttachments";
 import ModalShell from "./ModalShell";
 import CambiarFuente from "./Modals/ChangeFuente";
@@ -26,7 +33,13 @@ type Props = {
   role: string;
 };
 
-type ActiveModal = "recategorizar" | "reasignar" | "observador" | "fuente" | "pausar" | null;
+type ActiveModal =
+  | "recategorizar"
+  | "reasignar"
+  | "observador"
+  | "fuente"
+  | "pausar"
+  | null;
 
 export function CaseDetail({ ticket, onVolver, role, onDocumentar }: Props) {
   const { loadAttachments, rows } = useTicketsAttachments();
@@ -39,15 +52,19 @@ export function CaseDetail({ ticket, onVolver, role, onDocumentar }: Props) {
   } = useActivoTicket({ ActivosTicketSvc: activotickets! });
 
   const [selected, setSelected] = React.useState<Ticket>(ticket);
-  const [selectedAttachment, setSelectedAttachment] = React.useState<TicketAttachment | null>(null);
+  const [selectedAttachment, setSelectedAttachment] =
+    React.useState<TicketAttachment | null>(null);
   const [showSeg, setShowSeg] = React.useState(false);
   const [showBotton, setShowBotton] = React.useState(true);
   const [showMessages, setShowMessages] = React.useState(false);
   const [activeModal, setActiveModal] = React.useState<ActiveModal>(null);
 
   const canRecategorizar = hasRecatRole(role);
-  const canReasignar = hasReasignRole(role)
-  const isDisponibilidadTicket = String(selected?.Fuente ?? "").trim().toLowerCase() === "disponibilidad";
+  const canReasignar = hasReasignRole(role);
+  const isDisponibilidadTicket =
+    String(selected?.Fuente ?? "")
+      .trim()
+      .toLowerCase() === "disponibilidad";
 
   // Al cambiar de ID de ticket (no en cada refetch), oculta los paneles abiertos.
   React.useEffect(() => {
@@ -87,7 +104,9 @@ export function CaseDetail({ ticket, onVolver, role, onDocumentar }: Props) {
         return current;
       }
 
-      const firstPreviewable = rows.find((row) => getPreviewKind(row) !== "unsupported");
+      const firstPreviewable = rows.find(
+        (row) => getPreviewKind(row) !== "unsupported",
+      );
       return firstPreviewable ?? null;
     });
   }, [rows]);
@@ -143,81 +162,121 @@ export function CaseDetail({ ticket, onVolver, role, onDocumentar }: Props) {
 
   return (
     <section className="case-detail">
-      <CaseHeader ticket={selected} onVolver={handleVolver} />
-
-      <CaseInfoGrid
+      <CaseHeader
         ticket={selected}
-        canRecategorizar={canRecategorizar}
-        onOpenCategoria={() => setActiveModal("recategorizar")}
-        onOpenObservador={() => setActiveModal("observador")}
-        onOpenResolutor={() => setActiveModal("reasignar")}
-        onOpenFuente={() => setActiveModal("fuente")} 
-        canReasingar={canReasignar}      
+        onVolver={handleVolver}
+        actions={
+          showBotton && (
+            <>
+              <button type="button" className="cd-btn" onClick={openMessages}>
+                💬 Comentarios
+              </button>
+              <button
+                type="button"
+                className={`cd-btn ${showSeg ? "is-active" : ""}`}
+                onClick={toggleSeguimiento}
+              >
+                {showSeg ? "Ocultar seguimiento" : "↗ Seguimiento"}
+              </button>
+              {canRecategorizar && (
+                <button
+                  type="button"
+                  className="cd-btn"
+                  onClick={() => setActiveModal("pausar")}
+                >
+                  ⏸ {selected.Estadodesolicitud === "Pausado" ? "Reanudar" : "Pausar"}{" "}
+                  ticket
+                </button>
+              )}
+            </>
+          )
+        }
       />
 
-      {isDisponibilidadTicket && (
-        <div className="seccion">
-          <TimeCounter subtitle={`Tiempo del ticket #${selected.ID ?? ""}`} ticket={selected} />
-        </div>
-      )}
+      <div className="cd-layout">
+        {/* ===== Columna principal ===== */}
+        <div className="cd-main">
+          <CaseDescription ticket={selected} />
 
-      <CaseAttachments rows={rows} selected={selectedAttachment} onSelect={setSelectedAttachment} />
+          <CaseAttachments
+            rows={rows}
+            selected={selectedAttachment}
+            onSelect={setSelectedAttachment}
+          />
 
-      {/* ===== Tickets relacionados ===== */}
-      <div className="seccion">
-        <TicketsAsociados key={String(selected.ID)} ticket={selected} onSelect={handleSelectRelacionado} />
-      </div>
+          <section className="cd-card">
+            <TicketsAsociados
+              key={String(selected.ID)}
+              ticket={selected}
+              onSelect={handleSelectRelacionado}
+            />
+          </section>
 
-      {/* ===== Activos relacionados ===== */}
-      <div className="seccion">
-        <h3 className="cd-subtitle">Activos relacionados ({activosRelacionados.length})</h3>
-        {loadingActivos && <p>Cargando activos…</p>}
-        {errorActivos && <p style={{ color: "#b91c1c" }}>{errorActivos}</p>}
-        {!loadingActivos && !errorActivos && activosRelacionados.length === 0 && (
-          <p>Este ticket no tiene activos vinculados.</p>
-        )}
-        {activosRelacionados.length > 0 && (
-          <ul className="cd-files">
-            {activosRelacionados.map((v) => (
-              <li key={v.id}>
-                <strong>{v.activo?.codigo_inventario ?? v.activo_id}</strong>
-                {v.activo?.tipo && ` — ${v.activo.tipo}`}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+          <section className="cd-card">
+            <h3 className="cd-card__title">
+              Activos relacionados ({activosRelacionados.length})
+            </h3>
+            {loadingActivos && <p className="cd-empty">Cargando activos…</p>}
+            {errorActivos && <p className="cd-error">{errorActivos}</p>}
+            {!loadingActivos &&
+              !errorActivos &&
+              activosRelacionados.length === 0 && (
+                <p className="cd-empty">
+                  Este ticket no tiene activos vinculados.
+                </p>
+              )}
+            {activosRelacionados.length > 0 && (
+              <ul className="cd-list">
+                {activosRelacionados.map((v) => (
+                  <li key={v.id} className="cd-list__item">
+                    <strong>
+                      {v.activo?.codigo_inventario ?? v.activo_id}
+                    </strong>
+                    {v.activo?.tipo && (
+                      <span className="cd-muted"> · {v.activo.tipo}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
 
-      {/* ===== Botón de Seguimiento ===== */}
-      {showBotton && (
-        <div>
-          <button type="button" className="btn btn-terciary" onClick={openMessages} style={{ marginRight: 8 }}>
-            Comentarios
-          </button>
-          <button type="button" className="btn btn-secondary-final" onClick={toggleSeguimiento} style={{ marginRight: 8 }}>
-            {showSeg ? "Ocultar seguimiento" : "Seguimiento ticket"}
-          </button>
-          {canRecategorizar && (
-            <button type="button" className="btn btn-secondary-final" onClick={() => setActiveModal("pausar")}>
-              {selected.Estadodesolicitud === "Pausado" ? "Reanudar" : "Pausar"} ticket
-            </button>
+          {showSeg && (
+            <section className="cd-card">
+              <TicketHistorial
+                role={role ?? "Usuario"}
+                onVolver={closeSeguimiento}
+                ticketId={selected.ID!}
+                ticket={selected}
+                onAdd={() => setShowBotton(true)}
+                onAddClick={onDocumentar}
+              />
+            </section>
           )}
         </div>
-      )}
 
-      {/* ===== Historial (toggle) ===== */}
-      {showSeg && (
-        <div className="seccion">
-          <TicketHistorial
-            role={role ?? "Usuario"}
-            onVolver={closeSeguimiento}
-            ticketId={selected.ID!}
+        {/* ===== Barra lateral ===== */}
+        <aside className="cd-side">
+          {isDisponibilidadTicket && (
+            <section className="cd-card">
+              <TimeCounter
+                subtitle={`Tiempo del ticket #${selected.ID ?? ""}`}
+                ticket={selected}
+              />
+            </section>
+          )}
+
+          <CaseInfoGrid
             ticket={selected}
-            onAdd={() => setShowBotton(true)}
-            onAddClick={onDocumentar}
+            canRecategorizar={canRecategorizar}
+            onOpenCategoria={() => setActiveModal("recategorizar")}
+            onOpenObservador={() => setActiveModal("observador")}
+            onOpenResolutor={() => setActiveModal("reasignar")}
+            onOpenFuente={() => setActiveModal("fuente")}
+            canReasingar={canReasignar}
           />
-        </div>
-      )}
+        </aside>
+      </div>
 
       {activeModal === "recategorizar" && (
         <ModalShell ariaLabel="Recategorizar ticket" onClose={closeModal}>
@@ -227,7 +286,11 @@ export function CaseDetail({ ticket, onVolver, role, onDocumentar }: Props) {
 
       {activeModal === "reasignar" && (
         <ModalShell ariaLabel="Reasignar ticket" onClose={closeModal}>
-          <Reasignar ticket={selected} onCancel={closeModal} onDone={handleReasignado} />
+          <Reasignar
+            ticket={selected}
+            onCancel={closeModal}
+            onDone={handleReasignado}
+          />
         </ModalShell>
       )}
 
@@ -247,17 +310,25 @@ export function CaseDetail({ ticket, onVolver, role, onDocumentar }: Props) {
           title={`Cambiar fuente solicitante a ticket #${selected.ID}`}
           onClose={closeModal}
         >
-          <CambiarFuente ticket={selected} onDone={handleFuenteChanged}/>
+          <CambiarFuente ticket={selected} onDone={handleFuenteChanged} />
         </ModalShell>
       )}
 
       {activeModal === "pausar" && (
         <ModalShell ariaLabel="Pausar ticket" onClose={closeModal}>
-          <PausarTicket ticket={selected} onCancel={closeModal} onDone={handlePausado} />
+          <PausarTicket
+            ticket={selected}
+            onCancel={closeModal}
+            onDone={handlePausado}
+          />
         </ModalShell>
       )}
 
-      <MensajesModal ticket={selected} isOpen={showMessages} onClose={closeMessages} />
+      <MensajesModal
+        ticket={selected}
+        isOpen={showMessages}
+        onClose={closeMessages}
+      />
     </section>
   );
 }

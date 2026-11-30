@@ -35,12 +35,12 @@ export const ModalAltaActivos: React.FC = () => {
             <div className="form-grid">
               <div className="form-group">
                 <label htmlFor="codigo_inventario">
-                  CÓDIGO DEL ACTIVO <span>*</span>
+                  {/* TEMPORAL: código no obligatorio */}
+                  CÓDIGO DEL ACTIVO
                 </label>
                 <input
                   id="codigo_inventario"
                   type="text"
-                  required
                   placeholder="Ingrese código del activo"
                   value={form.codigo_inventario ?? ""}
                   onChange={(e) =>
