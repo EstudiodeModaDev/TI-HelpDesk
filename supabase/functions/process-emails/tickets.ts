@@ -9,6 +9,7 @@ import type {
   TicketInsertPayload,
   TicketRecord,
 } from "./types.ts";
+import { origenDe } from "./categorizar.ts";
 
 function buildTicketPayload(
   message: GraphMessage,
@@ -17,7 +18,9 @@ function buildTicketPayload(
   resolver: ResolverAssignment | null,
   source = "outlook_graph",
 ): TicketInsertPayload {
-  const requester = message.from?.emailAddress 
+  const requester = message.from?.emailAddress;
+  const nombreSolicitante = requester?.name?.trim() ?? null;
+  const correoSolicitante = requester?.address?.trim() ?? null;
   const titulo = (message.subject?.trim() || "Sin asunto").slice(0, 500);
   const hasResolver = !!resolver;
   const fechaActual = new Date();
@@ -27,8 +30,8 @@ function buildTicketPayload(
   return {
     ticket_solvi_titulo: titulo,
     ticket_solvi_descripcion: descripcion,
-    ticket_solvi_correo_solicitante: requester?.address?.trim() ?? null,
-    ticket_solvi_solicitante: requester?.name?.trim() ?? null,
+    ticket_solvi_correo_solicitante: correoSolicitante,
+    ticket_solvi_solicitante: nombreSolicitante,
     ticket_solvi_fuente: source,
     ticket_solvi_estado: hasResolver ? "En Atención" : "pendiente_asignacion",
     ticket_solvi_mail_conversation_id: message.id,
@@ -36,6 +39,7 @@ function buildTicketPayload(
     ticket_solvi_correo_resolutor: resolver?.correo_resolutor ?? null,
     ticket_solvi_fechaapertura: fechaActual.toISOString(),
     ticket_solvi_fechamaxima: fechaMaxima.toISOString(),
+    tipo_solicitud: origenDe(nombreSolicitante, correoSolicitante),
   };
 }
 
