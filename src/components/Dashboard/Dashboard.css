@@ -4,21 +4,21 @@
    ========================================================= */
 
 /* ---------- Contenedor general: NAV arriba + CONTENIDO abajo ---------- */
-.msb-layout{
+.msb-layout {
   display: grid;
-  grid-template-rows: auto 1fr;    /* nav arriba, contenido ocupa resto */
+  grid-template-rows: auto 1fr; /* nav arriba, contenido ocupa resto */
   grid-template-columns: 1fr;
   gap: 12px;
   min-height: 100dvh;
 }
 
 /* ---------- NAV (usa las clases existentes .msb y .msb-track) ---------- */
-.msb{
+.msb {
   /* barra superior */
   background: linear-gradient(
     180deg,
-      color-mix(in oklab, var(--surface-elev) 96%, transparent),
-      color-mix(in oklab, var(--surface-elev) 92%, transparent)
+    color-mix(in oklab, var(--surface-elev) 96%, transparent),
+    color-mix(in oklab, var(--surface-elev) 92%, transparent)
   );
   border: 1px solid var(--bd);
   border-radius: var(--radius-3xl);
@@ -32,7 +32,7 @@
 }
 
 /* fila de elementos del menú */
-.msb-track{
+.msb-track {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: max-content;
@@ -46,14 +46,16 @@
   scrollbar-width: thin;
   scrollbar-color: var(--sb-hover) transparent;
 }
-.msb-track::-webkit-scrollbar{ height: 8px; }
-.msb-track::-webkit-scrollbar-thumb{
+.msb-track::-webkit-scrollbar {
+  height: 8px;
+}
+.msb-track::-webkit-scrollbar-thumb {
   background: var(--sb-hover);
   border-radius: 999px;
 }
 
 /* ---------- ITEM (pestaña con icono + label) ---------- */
-.msb-item{
+.msb-item {
   appearance: none;
   border: 1px solid var(--bd);
   border-radius: 12px;
@@ -63,55 +65,64 @@
   cursor: pointer;
 
   transition:
-    background .16s ease,
-    border-color .16s ease,
-    box-shadow .16s ease,
-    transform .08s ease;
+    background 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.08s ease;
 }
-.msb-item:hover{
+.msb-item:hover {
   background: color-mix(in oklab, var(--surface-elev) 90%, transparent);
   border-color: color-mix(in oklab, var(--bd) 75%, var(--ink) 25%);
 }
-.msb-item:active{ transform: translateY(1px); }
-.msb-item:focus-visible{
+.msb-item:active {
+  transform: translateY(1px);
+}
+.msb-item:focus-visible {
   outline: 3px solid var(--ring);
   outline-offset: 2px;
 }
 
 /* Contenido interno centrado */
-.msb-item__inner{
+.msb-item__inner {
   display: grid;
   grid-auto-flow: row;
   grid-template-rows: auto auto;
   justify-items: center;
   align-items: center;
   gap: 6px;
-  min-width: 120px;         /* ancho cómodo de pestaña */
+  min-width: 120px; /* ancho cómodo de pestaña */
   text-align: center;
 }
 
 /* Icono con fondo oscuro SIEMPRE */
-.msb-icon{
-  width: 36px; height: 36px;
-  display: grid; place-items: center;
+.msb-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
   border-radius: 10px;
-  background:
-    linear-gradient(0deg,
-      color-mix(in oklab, var(--sb-bg-2) 86%, transparent),
-      color-mix(in oklab, var(--sb-bg-2) 86%, transparent));
+  background: linear-gradient(
+    0deg,
+    color-mix(in oklab, var(--sb-bg-2) 86%, transparent),
+    color-mix(in oklab, var(--sb-bg-2) 86%, transparent)
+  );
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bd) 70%, transparent);
 }
-.msb-icon img, .msb-icon svg{
-  display:block; max-width:70%; max-height:70%; object-fit: contain;
+.msb-icon img,
+.msb-icon svg {
+  display: block;
+  max-width: 70%;
+  max-height: 70%;
+  object-fit: contain;
 }
 
 /* Label (1–2 líneas) */
-.msb-label{
+.msb-label {
   color: var(--ink);
   font-weight: 800;
   font-size: 12.5px;
   line-height: 1.12;
-  letter-spacing: .02em;
+  letter-spacing: 0.02em;
   padding-inline: 4px;
 
   display: -webkit-box;
@@ -123,11 +134,13 @@
 }
 
 /* Activo: realce con primario y subrayado inferior */
-.msb-item.is-active{
+.msb-item.is-active {
   background:
-    linear-gradient(0deg,
+    linear-gradient(
+      0deg,
       color-mix(in oklab, var(--primary) 12%, transparent),
-      color-mix(in oklab, var(--primary) 12%, transparent)),
+      color-mix(in oklab, var(--primary) 12%, transparent)
+    ),
     color-mix(in oklab, var(--surface-elev) 92%, transparent);
   border-color: color-mix(in oklab, var(--primary) 60%, var(--bd) 40%);
   box-shadow:
@@ -136,7 +149,7 @@
 }
 
 /* ---------- CONTENIDO ---------- */
-.msb-content{
+.msb-content {
   width: min(100%, var(--page-max, 1320px));
   margin-inline: auto;
   background: var(--surface);
@@ -153,98 +166,134 @@
    ========================================================= */
 
 /* .msb.is-sticky → si alguna vez quieres que el nav se quede arriba */
-.msb.is-sticky{
+.msb.is-sticky {
   position: sticky;
   top: var(--page-pad);
   z-index: 5;
 }
 
 /* Variante estilo “pills” más compacta */
-.msb--compact .msb-item{
+.msb--compact .msb-item {
   border-radius: 999px;
   padding: 8px 12px;
 }
-.msb--compact .msb-item__inner{
-  grid-template-rows: 1fr; grid-auto-flow: column; gap: 8px;
+.msb--compact .msb-item__inner {
+  grid-template-rows: 1fr;
+  grid-auto-flow: column;
+  gap: 8px;
   min-width: unset;
 }
-.msb--compact .msb-icon{ width: 24px; height: 24px; }
-.msb--compact .msb-label{ -webkit-line-clamp: 1; font-size: 12px; }
+.msb--compact .msb-icon {
+  width: 24px;
+  height: 24px;
+}
+.msb--compact .msb-label {
+  -webkit-line-clamp: 1;
+  font-size: 12px;
+}
 
 /* =========================================================
    RESPONSIVE
    ========================================================= */
-@media (max-width: 1200px){
-  .msb-item__inner{ min-width: 108px; }
-  .msb-icon{ width: 32px; height: 32px; border-radius: 8px; }
-  .msb-label{ font-size: 11.8px; }
+@media (max-width: 1200px) {
+  .msb-item__inner {
+    min-width: 108px;
+  }
+  .msb-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+  .msb-label {
+    font-size: 11.8px;
+  }
 }
-@media (max-width: 1200px){
-  .msb{ padding: 8px; }
-  .msb-item{ padding: 8px 10px; }
-  .msb-item__inner{ min-width: 96px; gap: 4px; }
-  .msb-icon{ width: 28px; height: 28px; border-radius: 8px; }
-  .msb-label{ font-size: 11px; }
+@media (max-width: 1200px) {
+  .msb {
+    padding: 8px;
+  }
+  .msb-item {
+    padding: 8px 10px;
+  }
+  .msb-item__inner {
+    min-width: 96px;
+    gap: 4px;
+  }
+  .msb-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+  .msb-label {
+    font-size: 11px;
+  }
 }
 
 /* ===== NAV COMPACTO + etiqueta debajo del icono ===== */
 
 /* Barra superior más baja */
-.msb{
+.msb {
   padding: 6px 8px;
   border-radius: var(--radius-3xl);
 }
 
 /* Fila de pestañas más ceñida */
-.msb-track{
+.msb-track {
   gap: 8px;
   align-items: center;
   /* si no caben, que scrollee horizontal sin crecer en alto */
-  overflow-x: auto; overflow-y: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   scrollbar-width: thin;
   scrollbar-color: var(--sb-hover) transparent;
 }
-.msb-track::-webkit-scrollbar{ height: 8px; }
-.msb-track::-webkit-scrollbar-thumb{
-  background: var(--sb-hover); border-radius: 999px;
+.msb-track::-webkit-scrollbar {
+  height: 8px;
+}
+.msb-track::-webkit-scrollbar-thumb {
+  background: var(--sb-hover);
+  border-radius: 999px;
 }
 
 /* Pestañas compactas */
-.msb-item{
-  padding: 6px 10px;                     /* antes 8–12px */
+.msb-item {
+  padding: 6px 10px; /* antes 8–12px */
   border-radius: 12px;
   background: color-mix(in oklab, var(--surface-elev) 96%, transparent);
   border: 1px solid var(--bd);
   color: var(--ink);
-  min-inline-size: 96px;                  /* ancho cómodo */
+  min-inline-size: 96px; /* ancho cómodo */
 }
 
 /* Contenido SIEMPRE en columna (icono arriba, texto abajo) */
-.msb-item__inner{
+.msb-item__inner {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center;
-  gap: 4px;                               /* menos separación */
-  min-block-size: 66px;                   /* altura baja y estable */
+  gap: 4px; /* menos separación */
+  min-block-size: 66px; /* altura baja y estable */
   text-align: center;
 }
 
 /* Icono centrado con fondo oscuro constante */
-.msb-icon{
-  inline-size: 32px;                      /* más pequeño */
+.msb-icon {
+  inline-size: 32px; /* más pequeño */
   block-size: 32px;
-  display: grid; place-items: center;
+  display: grid;
+  place-items: center;
   border-radius: 8px;
   margin: 0 auto;
 
-  background:
-    linear-gradient(0deg,
-      color-mix(in oklab, var(--sb-bg-2) 86%, transparent),
-      color-mix(in oklab, var(--sb-bg-2) 86%, transparent));
+  background: linear-gradient(
+    0deg,
+    color-mix(in oklab, var(--sb-bg-2) 86%, transparent),
+    color-mix(in oklab, var(--sb-bg-2) 86%, transparent)
+  );
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bd) 70%, transparent);
 }
-.msb-icon img, .msb-icon svg{
+.msb-icon img,
+.msb-icon svg {
   max-inline-size: 70%;
   max-block-size: 70%;
   object-fit: contain;
@@ -252,28 +301,30 @@
 }
 
 /* Texto debajo, centrado, sin desbordes */
-.msb-label{
+.msb-label {
   padding-inline: 4px;
   color: var(--ink);
   font-weight: 800;
   font-size: 12px;
   line-height: 1.05;
-  letter-spacing: .01em;
+  letter-spacing: 0.01em;
 
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;                  /* 1 línea para bajar altura */
+  -webkit-line-clamp: 1; /* 1 línea para bajar altura */
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: normal;
 }
 
 /* Estado activo compacto (subrayado sutil) */
-.msb-item.is-active{
+.msb-item.is-active {
   background:
-    linear-gradient(0deg,
+    linear-gradient(
+      0deg,
       color-mix(in oklab, var(--primary) 10%, transparent),
-      color-mix(in oklab, var(--primary) 10%, transparent)),
+      color-mix(in oklab, var(--primary) 10%, transparent)
+    ),
     color-mix(in oklab, var(--surface-elev) 94%, transparent);
   border-color: color-mix(in oklab, var(--primary) 55%, var(--bd) 45%);
   box-shadow:
@@ -282,32 +333,55 @@
 }
 
 /* Hover/focus (sin aumentar la altura) */
-.msb-item:hover{
+.msb-item:hover {
   background: color-mix(in oklab, var(--surface-elev) 90%, transparent);
   border-color: color-mix(in oklab, var(--bd) 75%, var(--ink) 25%);
 }
-.msb-item:focus-visible{
+.msb-item:focus-visible {
   outline: 3px solid var(--ring);
   outline-offset: 2px;
 }
 
 /* ===== Responsive ===== */
-@media (max-width: 1200px){
-  .msb-item{ min-inline-size: 88px; }
-  .msb-item__inner{ min-block-size: 60px; gap: 4px; }
-  .msb-icon{ inline-size: 28px; block-size: 28px; border-radius: 7px; }
-  .msb-label{ font-size: 11.5px; }
+@media (max-width: 1200px) {
+  .msb-item {
+    min-inline-size: 88px;
+  }
+  .msb-item__inner {
+    min-block-size: 60px;
+    gap: 4px;
+  }
+  .msb-icon {
+    inline-size: 28px;
+    block-size: 28px;
+    border-radius: 7px;
+  }
+  .msb-label {
+    font-size: 11.5px;
+  }
 }
-@media (max-width: 1200px){
-  .msb{ padding: 6px; }
-  .msb-item{ padding: 6px 8px; min-inline-size: 80px; }
-  .msb-item__inner{ min-block-size: 56px; }
-  .msb-icon{ inline-size: 26px; block-size: 26px; }
-  .msb-label{ font-size: 11px; }
+@media (max-width: 1200px) {
+  .msb {
+    padding: 6px;
+  }
+  .msb-item {
+    padding: 6px 8px;
+    min-inline-size: 80px;
+  }
+  .msb-item__inner {
+    min-block-size: 56px;
+  }
+  .msb-icon {
+    inline-size: 26px;
+    block-size: 26px;
+  }
+  .msb-label {
+    font-size: 11px;
+  }
 }
 
 /* === Centrado milimétrico del icono dentro de su cuadro === */
-.msb-item__inner{
+.msb-item__inner {
   display: grid !important;
   grid-template-rows: auto auto;
   justify-items: center;
@@ -316,43 +390,44 @@
 }
 
 /* Caja del icono: cuadrada y sin interferencias de línea base */
-.msb-icon{
-  inline-size: 36px;               /* ajusta si lo quieres más grande */
-  aspect-ratio: 1 / 1;             /* cuadrado perfecto */
+.msb-icon {
+  inline-size: 36px; /* ajusta si lo quieres más grande */
+  aspect-ratio: 1 / 1; /* cuadrado perfecto */
   display: grid;
-  place-items: center;             /* centrar X/Y */
-  line-height: 0;                  /* elimina altura por baseline */
-  padding: 0;                      /* sin rellenos inesperados */
+  place-items: center; /* centrar X/Y */
+  line-height: 0; /* elimina altura por baseline */
+  padding: 0; /* sin rellenos inesperados */
   margin: 0;
 
   border-radius: 10px;
-  background:
-    linear-gradient(0deg,
-      color-mix(in oklab, var(--sb-bg-2) 86%, transparent),
-      color-mix(in oklab, var(--sb-bg-2) 86%, transparent));
+  background: linear-gradient(
+    0deg,
+    color-mix(in oklab, var(--sb-bg-2) 86%, transparent),
+    color-mix(in oklab, var(--sb-bg-2) 86%, transparent)
+  );
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bd) 70%, transparent);
 }
 
 /* Contenido gráfico del icono: sin márgenes, centrado y contenido */
 .msb-icon > img,
-.msb-icon > svg{
+.msb-icon > svg {
   width: 70%;
   height: 70%;
-  display: block;                  /* quita baseline/márgenes de inline */
+  display: block; /* quita baseline/márgenes de inline */
   margin: 0;
-  object-fit: contain;             /* no se deforma */
+  object-fit: contain; /* no se deforma */
   pointer-events: none;
 }
 
 /* Si usas fuente de íconos/emoji dentro del cuadro */
-.msb-icon > *:not(img):not(svg){
+.msb-icon > *:not(img):not(svg) {
   line-height: 1;
-  font-size: 0.9rem;               /* opcional */
+  font-size: 0.9rem; /* opcional */
   margin: 0;
 }
 
 /* Pestaña/label (por si el peso del texto empujaba visualmente) */
-.msb-label{
+.msb-label {
   text-align: center;
   font-weight: 800;
   font-size: 12px;
@@ -365,43 +440,44 @@
 }
 
 /* --- Cada item del nav es una "píldora" vertical --- */
-.msb-item{
-  display: inline-block;                 /* no ocupa toda la fila */
+.msb-item {
+  display: inline-block; /* no ocupa toda la fila */
   vertical-align: top;
   padding: 6px 10px;
   border-radius: 12px;
-  min-inline-size: 96px;                 /* ancho cómodo (ajustable) */
+  min-inline-size: 96px; /* ancho cómodo (ajustable) */
 }
 
 /* Icono ARRIBA + label ABAJO, centrados */
-.msb-item__inner{
+.msb-item__inner {
   display: flex !important;
-  flex-direction: column !important;     /* ← clave */
+  flex-direction: column !important; /* ← clave */
   align-items: center !important;
   justify-content: center;
   gap: 6px;
-  min-block-size: 66px;                   /* altura estable/compacta */
+  min-block-size: 66px; /* altura estable/compacta */
   text-align: center;
-  width: max-content;                     /* evita que el label se vaya a la derecha */
+  width: max-content; /* evita que el label se vaya a la derecha */
   margin-inline: auto;
 }
 
 /* Caja del icono, cuadrada y centrada */
-.msb-icon{
+.msb-icon {
   inline-size: 36px;
   aspect-ratio: 1 / 1;
   display: grid;
   place-items: center;
   line-height: 0;
   border-radius: 10px;
-  background:
-    linear-gradient(0deg,
-      color-mix(in oklab, var(--sb-bg-2) 86%, transparent),
-      color-mix(in oklab, var(--sb-bg-2) 86%, transparent));
+  background: linear-gradient(
+    0deg,
+    color-mix(in oklab, var(--sb-bg-2) 86%, transparent),
+    color-mix(in oklab, var(--sb-bg-2) 86%, transparent)
+  );
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bd) 70%, transparent);
 }
 .msb-icon > img,
-.msb-icon > svg{
+.msb-icon > svg {
   width: 70%;
   height: 70%;
   display: block;
@@ -409,8 +485,8 @@
 }
 
 /* Label debajo, centrado, una línea (o 2 si quieres) */
-.msb-label{
-  display: block;                         /* evita inline al lado del icono */
+.msb-label {
+  display: block; /* evita inline al lado del icono */
   text-align: center;
   font-weight: 800;
   font-size: 12px;
@@ -430,16 +506,171 @@
 }
 
 /* Responsive: mantiene columna y proporciones */
-@media (max-width: 1200px){
-  .msb-item{ min-inline-size: 88px; }
-  .msb-item__inner{ min-block-size: 60px; gap: 4px; }
-  .msb-icon{ inline-size: 32px; border-radius: 8px; }
-  .msb-label{ font-size: 11.5px; }
+@media (max-width: 1200px) {
+  .msb-item {
+    min-inline-size: 88px;
+  }
+  .msb-item__inner {
+    min-block-size: 60px;
+    gap: 4px;
+  }
+  .msb-icon {
+    inline-size: 32px;
+    border-radius: 8px;
+  }
+  .msb-label {
+    font-size: 11.5px;
+  }
 }
-@media (max-width: 1200px){
-  .msb-item{ min-inline-size: 80px; padding: 6px 8px; }
-  .msb-item__inner{ min-block-size: 56px; }
-  .msb-icon{ inline-size: 28px; }
-  .msb-label{ font-size: 11px; }
+@media (max-width: 1200px) {
+  .msb-item {
+    min-inline-size: 80px;
+    padding: 6px 8px;
+  }
+  .msb-item__inner {
+    min-block-size: 56px;
+  }
+  .msb-icon {
+    inline-size: 28px;
+  }
+  .msb-label {
+    font-size: 11px;
+  }
 }
 
+/* ==========================================
+   PESTAÑAS ESTILO DASHBOARD DE REFERENCIA
+   ========================================== */
+
+.msb-layout {
+  --msb-accent: #2874c9;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 100%;
+}
+
+/* Barra de pestañas */
+.msb-track {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 18px;
+  border-bottom: 1px solid color-mix(in oklab, var(--ink) 10%, var(--surface));
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Cada pestaña */
+.msb-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: unset;
+  padding: 10px 4px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* Icono y texto horizontal */
+.msb-item .msb-item__inner {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center;
+  min-width: unset;
+  width: auto;
+  min-block-size: unset;
+  gap: 6px;
+  margin: 0;
+}
+
+/* Iconos sin recuadro */
+.msb-item .msb-icon {
+  width: 15px;
+  height: 15px;
+  inline-size: 15px;
+  block-size: 15px;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Tamaño del SVG */
+.msb-item .msb-icon img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Texto de las pestañas */
+.msb-item .msb-label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 0;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Pestaña activa */
+.msb-item.is-active {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--msb-accent);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.msb-item.is-active .msb-label {
+  color: var(--msb-accent);
+  font-weight: 600;
+}
+
+/* Hover */
+.msb-item:hover {
+  background: transparent;
+  border-color: transparent;
+}
+
+.msb-item:hover .msb-label {
+  color: var(--msb-accent);
+}
+
+.dashboard-header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.dashboard-header p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 3px 0 0;
+}
+
+/* Iconos de las pestañas - color gris */
+.msb-item .msb-icon img {
+  filter: brightness(0) saturate(100%) invert(45%) sepia(8%) saturate(440%)
+    hue-rotate(182deg);
+}
+
+/* Icono azul cuando la pestaña está activa */
+.msb-item.is-active .msb-icon img {
+  filter: brightness(0) saturate(100%) invert(36%) sepia(91%) saturate(2350%)
+    hue-rotate(211deg) brightness(98%);
+}
+
+/* Icono azul al pasar el mouse */
+.msb-item:hover .msb-icon img {
+  filter: brightness(0) saturate(100%) invert(36%) sepia(91%) saturate(2350%)
+    hue-rotate(211deg) brightness(98%);
+}

@@ -34,6 +34,11 @@ export type TreeOption = {
     artTitle: string;
   };
 };
+function formatBytes(b: number) {
+  if (b < 1024) return `${b} B`;
+  if (b < 1024 * 1024) return `${(b / 1024).toFixed(0)} KB`;
+  return `${(b / 1024 / 1024).toFixed(1)} MB`;
+}
 
 export default function NuevoTicketForm() {
   const {
@@ -93,6 +98,22 @@ export default function NuevoTicketForm() {
     { value: "WhatsApp", label: "WhatsApp" },
   ];
   const [masiva, setMasiva] = React.useState<boolean>(false);
+  const [arrastrando, setArrastrando] = React.useState(false);
+
+  const agregarArchivos = (files: FileList | null) => {
+    if (!files?.length) return;
+    const actuales = state.archivo as File[];
+    const nuevos = Array.from(files).filter(
+      (f) => !actuales.some((a) => a.name === f.name && a.size === f.size),
+    );
+    setField("archivo", [...actuales, ...nuevos]);
+  };
+
+  const quitarArchivo = (idx: number) =>
+    setField(
+      "archivo",
+      (state.archivo as File[]).filter((_, i) => i !== idx),
+    );
   const [categoriasProps, setCategoriasProps] = React.useState<{
     catId: number | null;
     subId: number | null;
@@ -246,240 +267,330 @@ export default function NuevoTicketForm() {
   };
 
   const disabledCats = submitting || loadingCatalogos;
-
   return (
-    <div className="ticket-form">
-      {masiva ? (
-        <RelacionadorMasiva
-          onCancel={() => setMasiva(false)}
-          userMail={account?.username ?? ""}
-          role={userRole.role}
-          currentId={""}
-        />
-      ) : (
-        <>
-          <div className="form-header">
-            <h2 className="tf-title">Nuevo Ticket</h2>
-            <button
-              className="btn btn-primary-final btn-xs"
-              onClick={() => setMasiva(true)}
-            >
-              Masivo
-            </button>
-          </div>
+    <div className="tf-page">
+      <header className="tf-page-header">
+        <h1 className="tf-page-title">Crear nuevo ticket de soporte</h1>
+        <p className="tf-page-subtitle">
+          Radicación técnica de incidentes y requerimientos para el equipo de TI
+          y tiendas.
+        </p>
+      </header>
 
-          <form
-            onSubmit={async (e) => {
-              e.preventDefault();
-              const ok = await handleSubmit(
-                e,
-                {
-                  art: categoriasProps.artId,
-                  catId: categoriasProps.catId,
-                  subId: categoriasProps.subId,
-                },
-                activosSeleccionados.map((a) => a.id),
-              );
-              if (ok) setActivosSeleccionados([]);
-            }}
-            noValidate
-            className="tf-grid"
-          >
-            {/* Fuente */}
-            <div className="tf-field">
-              <label className="tf-label" htmlFor="fuente">
-                Fuente Solicitante
-              </label>
-
-              <Select
-                inputId="fuente"
-                options={opcionesFuentes}
-                classNamePrefix="rs"
-                placeholder="Selecciona fuente de solicitud..."
-                value={
-                  opcionesFuentes.find((o) => o.value === state.fuente) ?? null
-                }
-                onChange={(opt) => {
-                  setField("fuente", opt?.label ?? "");
-                }}
-                isClearable
-              />
-              {errors.fuente && (
-                <small className="error">{errors.fuente}</small>
-              )}
-            </div>
-
-            {/* Motivo */}
-            <div className="tf-field">
-              <label className="tf-label" htmlFor="motivo">
-                Asunto
-              </label>
-              <input
-                id="motivo"
-                type="text"
-                placeholder="Ingrese el motivo"
-                value={state.motivo}
-                onChange={(e) => setField("motivo", e.target.value)}
-                disabled={submitting}
-                className="tf-input"
-                maxLength={300}
-              />
-              {errors.motivo && (
-                <small className="error">{errors.motivo}</small>
-              )}
-            </div>
-
-            <div className="tf-field">
-              <label className="tf-label">Solicitante</label>
-              <Select<UserOptionEx, false>
-                options={combinedOptions}
-                placeholder={
-                  loadingWorkers || loadingFranq
-                    ? "Cargando opciones…"
-                    : "Buscar solicitante…"
-                }
-                value={state.solicitante as UserOptionEx | null}
-                onChange={(opt) => setField("solicitante", opt ?? null)}
-                classNamePrefix="rs"
-                isDisabled={submitting || loadingWorkers || loadingFranq}
-                isLoading={loadingWorkers || loadingFranq}
-                components={{ Option }}
-                noOptionsMessage={() =>
-                  usersError || franqError
-                    ? "Error cargando opciones"
-                    : "Sin coincidencias"
-                }
-                isClearable
-              />
-              {errors.solicitante && (
-                <small className="error">{errors.solicitante}</small>
-              )}
-            </div>
-
-            {/* Resolutor */}
-            <div className="tf-field">
-              <label className="tf-label">Resolutor</label>
-              <Select<UserOption, false>
-                options={UseruserOptions}
-                placeholder={
-                  loading ? "Cargando usuarios…" : "Buscar resolutor…"
-                }
-                value={state.resolutor}
-                onChange={async (opt) => {
-                  setField("resolutor", opt ?? null);
-                }}
-                classNamePrefix="rs"
-                isDisabled={submitting || loading}
-                isLoading={loading}
-                filterOption={userFilter as any}
-                components={{ Option: Option as any }}
-                noOptionsMessage={() =>
-                  error ? "Error cargando usuarios" : "Sin coincidencias"
-                }
-                isClearable
-              />
-              {errors.resolutor && (
-                <small className="error">{errors.resolutor}</small>
-              )}
-            </div>
-
-            <div className="tf-field">
-              <label className="tf-label">Activos</label>
-              <BuscadorActivo
-                isMulti
-                inputId="nuevo_ticket_activos"
-                value={activosSeleccionados}
-                onChange={setActivosSeleccionados}
-                isDisabled={submitting}
-              />
-            </div>
-
-            {/* Fecha de apertura (opcional) */}
-            <div className="tf-field tf-col-2 tf-inline">
-              <label className="tf-checkbox">
-                <input
-                  type="checkbox"
-                  checked={state.cerrar}
-                  onChange={(ev) => setField("cerrar", ev.target.checked)}
-                  disabled={submitting}
-                  className="tf-checkbox"
-                />
-                <span>Ticket cerrado</span>
-              </label>
-            </div>
-
-            {/* Descripción */}
-            <div
-              className={`tf-field tf-col-2 ${errors.descripcion ? "has-error" : ""}`}
-            >
-              <label className="tf-label">Descripción</label>
-
-              <div className="rtb-box">
-                <RichTextBase64
-                  value={state.descripcion}
-                  onChange={(html) => setField("descripcion", html)}
-                  placeholder="Describe el problema y pega capturas (Ctrl+V)..."
-                />
-              </div>
-
-              {errors.descripcion && (
-                <small className="error">{errors.descripcion}</small>
-              )}
-            </div>
-
-            {/* Categoría / Subcategoría / Artículo */}
-            <div className="tf-row tf-row--cats tf-col-2">
-              <div className="tf-field">
-                <label className="tf-label">Categoría</label>
-                <Select<TreeOption, false>
-                  classNamePrefix="rs"
-                  placeholder={
-                    loadingCatalogos
-                      ? "Cargando catálogo..."
-                      : "Buscar categoría/sub/artículo…"
-                  }
-                  options={treeOptions}
-                  value={treeValue}
-                  onChange={onTreeChange}
-                  isDisabled={disabledCats}
-                  isClearable
-                />
-                {errors.categoria && (
-                  <small className="error">{errors.categoria}</small>
-                )}
-              </div>
-            </div>
-
-            {/* Archivo */}
-            <div className="tf-field tf-col-2">
-              <label className="tf-label" htmlFor="archivo">
-                Adjuntar archivo
-              </label>
-              <input
-                id="archivo"
-                type="file"
-                multiple
-                onChange={(e) =>
-                  setField("archivo", Array.from(e.target.files ?? []))
-                }
-                disabled={submitting}
-                className="tf-input"
-              />
-            </div>
-
-            {/* Submit */}
-            <div className="tf-actions tf-col-2">
-              <button
-                type="submit"
-                disabled={submitting || loadingCatalogos}
-                className="btn btn-primary-final"
+      <div className="ticket-form">
+        {masiva ? (
+          <RelacionadorMasiva
+            onCancel={() => setMasiva(false)}
+            userMail={account?.username ?? ""}
+            role={userRole.role}
+            currentId={""}
+          />
+        ) : (
+          <>
+            <div className="tf-card-header">
+              <h2 className="tf-title">Nuevo ticket</h2>
+              <div
+                className="tf-mode"
+                role="group"
+                aria-label="Tipo de radicación"
               >
-                {submitting ? "Enviando..." : "Enviar Ticket"}
-              </button>
+                <button
+                  type="button"
+                  className="tf-mode__btn is-active"
+                  aria-pressed="true"
+                >
+                  Individual
+                </button>
+                <button
+                  type="button"
+                  className="tf-mode__btn"
+                  aria-pressed="false"
+                  onClick={() => setMasiva(true)}
+                >
+                  Masivo (.xlsx)
+                </button>
+              </div>
             </div>
-          </form>
-        </>
-      )}
+
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                const ok = await handleSubmit(
+                  e,
+                  {
+                    art: categoriasProps.artId,
+                    catId: categoriasProps.catId,
+                    subId: categoriasProps.subId,
+                  },
+                  activosSeleccionados.map((a) => a.id),
+                );
+                if (ok) setActivosSeleccionados([]);
+              }}
+              noValidate
+              className="tf-grid"
+            >
+              {/* ===== 1. Información de la solicitud ===== */}
+              <section className="tf-section tf-col-2">
+                <h3 className="tf-section__title">
+                  1. Información de la solicitud
+                </h3>
+
+                <div className="tf-section__grid">
+                  <div className="tf-field">
+                    <label className="tf-label" htmlFor="fuente">
+                      Fuente de solicitud
+                    </label>
+                    <Select
+                      inputId="fuente"
+                      options={opcionesFuentes}
+                      classNamePrefix="rs"
+                      placeholder="Selecciona fuente de solicitud..."
+                      value={
+                        opcionesFuentes.find((o) => o.value === state.fuente) ??
+                        null
+                      }
+                      onChange={(opt) => setField("fuente", opt?.label ?? "")}
+                      isClearable
+                    />
+                    {errors.fuente && (
+                      <small className="error">{errors.fuente}</small>
+                    )}
+                  </div>
+
+                  <div className="tf-field">
+                    <label className="tf-label">Solicitante</label>
+                    <Select<UserOptionEx, false>
+                      options={combinedOptions}
+                      placeholder={
+                        loadingWorkers || loadingFranq
+                          ? "Cargando opciones…"
+                          : "Buscar solicitante…"
+                      }
+                      value={state.solicitante as UserOptionEx | null}
+                      onChange={(opt) => setField("solicitante", opt ?? null)}
+                      classNamePrefix="rs"
+                      isDisabled={submitting || loadingWorkers || loadingFranq}
+                      isLoading={loadingWorkers || loadingFranq}
+                      components={{ Option }}
+                      noOptionsMessage={() =>
+                        usersError || franqError
+                          ? "Error cargando opciones"
+                          : "Sin coincidencias"
+                      }
+                      isClearable
+                    />
+                    {errors.solicitante && (
+                      <small className="error">{errors.solicitante}</small>
+                    )}
+                  </div>
+
+                  <div className="tf-field tf-col-2">
+                    <div className="tf-label-row">
+                      <label className="tf-label" htmlFor="motivo">
+                        Asunto
+                      </label>
+                      <span className="tf-counter">
+                        {state.motivo.length} / 300
+                      </span>
+                    </div>
+                    <input
+                      id="motivo"
+                      type="text"
+                      placeholder="Ingrese el motivo"
+                      value={state.motivo}
+                      onChange={(e) => setField("motivo", e.target.value)}
+                      disabled={submitting}
+                      className="tf-input"
+                      maxLength={300}
+                    />
+                    {errors.motivo && (
+                      <small className="error">{errors.motivo}</small>
+                    )}
+                  </div>
+                </div>
+              </section>
+
+              {/* ===== 2. Asignación y categorización técnica ===== */}
+              <section className="tf-section tf-col-2">
+                <h3 className="tf-section__title">
+                  2. Asignación y categorización técnica
+                </h3>
+
+                <div className="tf-section__grid">
+                  <div className="tf-field">
+                    <label className="tf-label">Resolutor asignado</label>
+                    <Select<UserOption, false>
+                      options={UseruserOptions}
+                      placeholder={
+                        loading ? "Cargando usuarios…" : "Buscar resolutor…"
+                      }
+                      value={state.resolutor}
+                      onChange={async (opt) =>
+                        setField("resolutor", opt ?? null)
+                      }
+                      classNamePrefix="rs"
+                      isDisabled={submitting || loading}
+                      isLoading={loading}
+                      filterOption={userFilter as any}
+                      components={{ Option: Option as any }}
+                      noOptionsMessage={() =>
+                        error ? "Error cargando usuarios" : "Sin coincidencias"
+                      }
+                      isClearable
+                    />
+                    {errors.resolutor && (
+                      <small className="error">{errors.resolutor}</small>
+                    )}
+                  </div>
+
+                  <div className="tf-field">
+                    <label className="tf-label">Categoría</label>
+                    <Select<TreeOption, false>
+                      classNamePrefix="rs"
+                      placeholder={
+                        loadingCatalogos
+                          ? "Cargando catálogo..."
+                          : "Buscar categoría/sub/artículo…"
+                      }
+                      options={treeOptions}
+                      value={treeValue}
+                      onChange={onTreeChange}
+                      isDisabled={disabledCats}
+                      isClearable
+                    />
+                    {errors.categoria && (
+                      <small className="error">{errors.categoria}</small>
+                    )}
+                  </div>
+
+                  <div className="tf-field tf-col-2">
+                    <label className="tf-label">Activos</label>
+                    <BuscadorActivo
+                      isMulti
+                      inputId="nuevo_ticket_activos"
+                      value={activosSeleccionados}
+                      onChange={setActivosSeleccionados}
+                      isDisabled={submitting}
+                    />
+                  </div>
+
+                  <label className="tf-check tf-col-2">
+                    <input
+                      type="checkbox"
+                      checked={state.cerrar}
+                      onChange={(ev) => setField("cerrar", ev.target.checked)}
+                      disabled={submitting}
+                    />
+                    <span>
+                      <b>Registrar como ticket cerrado</b>
+                      <small>Resolución inmediata en primer contacto.</small>
+                    </span>
+                  </label>
+                </div>
+              </section>
+
+              {/* ===== 3. Detalle del incidente ===== */}
+              <section className="tf-section tf-col-2">
+                <h3 className="tf-section__title">
+                  3. Detalle del incidente o solicitud
+                </h3>
+
+                <div
+                  className={`tf-field ${errors.descripcion ? "has-error" : ""}`}
+                >
+                  <label className="tf-label">Descripción detallada</label>
+                  <div className="rtb-box">
+                    <RichTextBase64
+                      value={state.descripcion}
+                      onChange={(html) => setField("descripcion", html)}
+                      placeholder="Describe el problema y pega capturas (Ctrl+V)..."
+                    />
+                  </div>
+                  {errors.descripcion && (
+                    <small className="error">{errors.descripcion}</small>
+                  )}
+                </div>
+
+                <div className="tf-field">
+                  <span className="tf-label">
+                    Archivos adjuntos y evidencias
+                  </span>
+
+                  <label
+                    htmlFor="archivo"
+                    className={`tf-drop ${arrastrando ? "is-over" : ""} ${submitting ? "is-disabled" : ""}`}
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      setArrastrando(true);
+                    }}
+                    onDragLeave={() => setArrastrando(false)}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      setArrastrando(false);
+                      if (!submitting) agregarArchivos(e.dataTransfer.files);
+                    }}
+                  >
+                    <span className="tf-drop__icon" aria-hidden="true">
+                      ⇪
+                    </span>
+                    <span>
+                      <b>Haz clic para explorar</b> o arrastra archivos aquí
+                    </span>
+                    <input
+                      id="archivo"
+                      type="file"
+                      multiple
+                      className="tf-drop__input"
+                      disabled={submitting}
+                      onChange={(e) => {
+                        agregarArchivos(e.target.files);
+                        e.target.value = ""; // permite volver a elegir el mismo archivo
+                      }}
+                    />
+                  </label>
+
+                  {(state.archivo as File[]).length > 0 && (
+                    <ul className="tf-files">
+                      {(state.archivo as File[]).map((f, i) => (
+                        <li key={`${f.name}-${i}`} className="tf-file">
+                          <span className="tf-file__icon" aria-hidden="true">
+                            📄
+                          </span>
+                          <span className="tf-file__info">
+                            <span className="tf-file__name" title={f.name}>
+                              {f.name}
+                            </span>
+                            <small>{formatBytes(f.size)}</small>
+                          </span>
+                          <button
+                            type="button"
+                            className="tf-file__remove"
+                            onClick={() => quitarArchivo(i)}
+                            disabled={submitting}
+                            aria-label={`Quitar ${f.name}`}
+                          >
+                            ✕
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </section>
+              {/* Submit */}
+              <div className="tf-actions tf-col-2">
+                <button
+                  type="submit"
+                  disabled={submitting || loadingCatalogos}
+                  className="tf-submit"
+                >
+                  {submitting ? "Creando..." : "+ Crear ticket"}
+                </button>
+              </div>
+            </form>
+          </>
+        )}
+      </div>
     </div>
   );
 }

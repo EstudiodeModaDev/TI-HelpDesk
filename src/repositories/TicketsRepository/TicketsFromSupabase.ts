@@ -322,19 +322,45 @@ export class SupabaseTicketRepository implements TicketsRepository {
     }
   }
 
+  /** resolutorMail = null → cuenta sobre todos los tickets. */
   async countTickets(
-    resolutorMail: string,
+    resolutorMail: string | null,
     status: "En Atención" | "Fuera de tiempo",
   ): Promise<number> {
     let query = supabase
       .from(this.tableName)
       .select("*", { count: "exact", head: true })
-      .eq("ticket_solvi_correo_resolutor", resolutorMail)
       .eq("ticket_solvi_estado", status);
+
+    if (resolutorMail) query = query.eq("ticket_solvi_correo_resolutor", resolutorMail);
 
     const { count, error } = await query;
     if (error) throw error;
     return count ?? 0;
+  }
+
+  /** Tickets en atención que ya consumieron >= 50% de su tiempo de ANS pero aún no vencen. */
+  async countPorVencer(resolutorMail: string | null): Promise<number> {
+    const ahora = new Date();
+    let query = supabase
+      .from(this.tableName)
+      .select("ticket_solvi_fechaapertura, ticket_solvi_fechamaxima")
+      .eq("ticket_solvi_estado", "En Atención")
+      .gt("ticket_solvi_fechamaxima", ahora.toISOString());
+
+    if (resolutorMail) query = query.eq("ticket_solvi_correo_resolutor", resolutorMail);
+
+    const { data, error } = await query;
+
+    if (error) throw error;
+
+    const now = ahora.getTime();
+    return (data ?? []).filter((t: any) => {
+      const ini = new Date(t.ticket_solvi_fechaapertura).getTime();
+      const fin = new Date(t.ticket_solvi_fechamaxima).getTime();
+      if (!ini || !fin || fin <= ini) return false;
+      return (now - ini) / (fin - ini) >= 0.5;
+    }).length;
   }
 
   toModel(bdModel: any): Ticket {

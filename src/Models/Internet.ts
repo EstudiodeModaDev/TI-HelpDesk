@@ -42,7 +42,7 @@ export type InfoInternetTienda = {
     Direccion: string;
     Local: string;
     Nota: string;
-    ComparteCon:string
+   
     Nit: string;
     Sociedad: string;
 };
