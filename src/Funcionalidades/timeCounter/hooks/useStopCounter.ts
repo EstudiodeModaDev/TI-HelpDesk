@@ -81,7 +81,7 @@ export function useStopCounter() {
     ticket: Ticket, 
     accountInfo: AccountInfo,
     getTicketSessions: (p_ticketId: number) => Promise<GetSessionsResponse | null>
-  ): Promise<{ok: Boolean, message?: string}>  => {
+  ): Promise<{ok: boolean, message?: string}>  => {
     const resolutorId = (await usuarios?.getByEmail(accountInfo.username ?? ""))?.data
     const sessions = await getTicketSessions(Number(ticket.ID ?? 0))
     let sessionUnica

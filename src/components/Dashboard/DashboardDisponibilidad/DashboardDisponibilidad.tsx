@@ -1,5 +1,4 @@
 import * as React from "react";
-import { useRepositories } from "../../../repositories/repositoriesContext";
 import { useDashboardDisponibilidad } from "../../../Funcionalidades/dashboard/useDashboardDisponibilidad";
 import type { ResolutorDisponibilidadAgg } from "../../../Funcionalidades/dashboard/useDashboardDisponibilidad";
 import ResolutorInfoCard from "../../ResolutorInfoCard/ResolutorInfoCard";
@@ -8,8 +7,7 @@ import "../DashboardGeneral/DashboardResumen.css";
 import "./DashboardDisponibilidadDemo.css";
 
 export default function DashboardDisponibilidad() {
-  const { tickets } = useRepositories();
-  const { loading, range, setRange, resetFilters, selectedResolutor, setSelectedResolutor, resolutores, resolutorOptions, totalTickets } = useDashboardDisponibilidad(tickets!);
+  const { loading, range, setRange, resetFilters, selectedResolutor, setSelectedResolutor, resolutores, resolutorOptions, totalTickets } = useDashboardDisponibilidad();
 
   const [resolutorDetalle, setResolutorDetalle] = React.useState<ResolutorDisponibilidadAgg | null>(null);
 

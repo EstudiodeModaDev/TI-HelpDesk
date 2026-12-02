@@ -65,7 +65,7 @@ async function fetchUsersFromGraph(graph: GraphRest, onlyEnabled?: boolean): Pro
   );
   const top = 999;
   const filters: string[] = [];
-  (onlyEnabled) && filters.push('accountEnabled eq true');
+  if (onlyEnabled) filters.push('accountEnabled eq true');
 
   let url =
     `/users?$select=${select}&$top=${top}` +

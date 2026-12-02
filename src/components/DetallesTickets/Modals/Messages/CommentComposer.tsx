@@ -16,7 +16,7 @@ const PANEL_MAX_H = 240;
 const GAP = 6;
 const MARGIN = 8;
 
-export function buildMentionSuggestion(getItems: (query: string) => SolviUser[],): Omit<SuggestionOptions, 'editor'> {
+function buildMentionSuggestion(getItems: (query: string) => SolviUser[],): Omit<SuggestionOptions, 'editor'> {
   return {
     char: '@',
     items: ({ query }) => getItems(query),

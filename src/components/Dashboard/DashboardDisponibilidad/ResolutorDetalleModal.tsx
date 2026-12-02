@@ -21,7 +21,7 @@ function formatPercent(value: number): string {
   return `${value.toLocaleString("es-CO", { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`;
 }
 
-export function calcularPorcentajeDisponibilidad(horasProgramadas: number, horasRegistradasContador: number): number {
+function calcularPorcentajeDisponibilidad(horasProgramadas: number, horasRegistradasContador: number): number {
   if (!Number.isFinite(horasProgramadas) || horasProgramadas <= 0) return 0;
   const registradas = Number.isFinite(horasRegistradasContador) ? Math.max(0, horasRegistradasContador) : 0;
   return (registradas / horasProgramadas) * 100;

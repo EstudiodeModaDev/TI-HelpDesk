@@ -270,6 +270,7 @@ export const GraphServicesProvider: React.FC<ProviderProps> = ({ children, confi
 };
 
 /* ================== Hook de consumo ================== */
+// eslint-disable-next-line react-refresh/only-export-components
 export function useGraphServices(): GraphServices {
   const ctx = React.useContext(GraphServicesContext);
   if (!ctx) throw new Error("useGraphServices debe usarse dentro de <GraphServicesProvider>.");

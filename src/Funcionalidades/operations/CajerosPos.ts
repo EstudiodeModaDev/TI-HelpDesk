@@ -24,7 +24,7 @@ export function useCajerosPOS(services: Svc) {
   const { Tickets, Logs } = services; 
   const { account } = useAuth();
 
-  const [state, setState] = useState<FormStateCajeros>({Cedula: "", CO: "", Compañia: "", CorreoTercero: account?.username ?? "", solicitante: account?.name!, usuario: "",});
+  const [state, setState] = useState<FormStateCajeros>({Cedula: "", CO: "", Compañia: "", CorreoTercero: account?.username ?? "", solicitante: account?.name ?? "", usuario: "",});
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
 

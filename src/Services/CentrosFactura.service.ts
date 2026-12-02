@@ -62,7 +62,7 @@ export class CentrosFacturaService {
         this.siteId = siteId || this.siteId;
         this.listId = listId || this.listId;
       }
-    } catch {}
+    } catch { /* ignorado intencionalmente */ }
   }
 
   private saveCache() {
@@ -75,7 +75,7 @@ export class CentrosFacturaService {
           listId: this.listId,
         })
       );
-    } catch {}
+    } catch { /* ignorado intencionalmente */ }
   }
 
   private async ensureIds() {

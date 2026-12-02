@@ -84,6 +84,7 @@ export const RepositoriesProvider: React.FC<RepositoriesProviderProps> = ({
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useRepositories(): AppRepositories {
   const ctx = React.useContext(RepositoriesContext);
 

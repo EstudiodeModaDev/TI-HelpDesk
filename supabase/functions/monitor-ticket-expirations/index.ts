@@ -8,14 +8,11 @@ import {
 } from "./graph.ts";
 import {
   buildExpiredTracking,
-  buildWarningTracking,
   createAdminClient,
   createTracking,
   EXPIRED_TRACKING_TYPE,
   fetchOpenTicketsPage,
-  hasTrackingEvent,
   updateTicketStatus,
-  WARNING_TRACKING_TYPE,
 } from "./tickets.ts";
 import {
   getCurrentColombiaTime,

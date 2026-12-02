@@ -389,13 +389,17 @@ export default function TimeCounter({subtitle = "Cronometra una sesión activa."
 
           {canInteractuar && (
             <div className="time-counter__actions">
-              <button type="button" className="btn btn-primary-final btn-xs" onClick={handleStart} disabled={!canStart}>
-                {controller.isStarting ? "Iniciando..." : "Iniciar"}
-              </button>
+              { !isRunning ? (
+                <button type="button" className="btn btn-primary-final btn-xs btn-block" onClick={handleStart} disabled={!canStart}>
+                  {controller.isStarting ? "Iniciando..." : "Iniciar"}
+                </button>) : <></>
+              }
 
-              <button type="button" className="btn btn-secondary-final btn-xs" onClick={handlePause} disabled={!canPause}>
-                {controller.isPausing ? "Pausando..." : "Pausar"}
-              </button>
+              {isRunning && (
+                <button type="button" className="btn btn-secondary-final btn-xs btn-block" onClick={handlePause} disabled={!canPause}>
+                  {controller.isPausing ? "Pausando..." : "Pausar"}
+                </button>
+              )}
             </div>
           )}
         </div>

@@ -121,6 +121,7 @@ export function useSolicitudesRed(TicketSvc: TicketsRepository) {
         dispatch({ type: "ERROR", message: null });
         dispatch({ type: "SENDING", value: true });
 
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const filasLimpias = state.filas.map(({ id, ...rest }) => rest);
 
         const userEmail: string =
@@ -478,7 +479,7 @@ export function usePermisosERP(TicketSvc: TicketsRepository) {
 type PayloadNav = {
   user: string;
   userEmail: string;
-  filas: Array<{ }>;
+  filas: Array<object>;
 };
 
 type StateNavegacion = {

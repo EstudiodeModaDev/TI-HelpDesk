@@ -68,8 +68,8 @@ export class SupabaseMovimientosTIRepository implements MovimientosTIRepository 
     if (filter?.range) {
       const nextDay = new Date(filter.range.to);
       nextDay.setDate(nextDay.getDate() + 1);
-      ((query = query.gte("fecha_evento", filter.range.from)),
-        (query = query.lte("fecha_evento", nextDay.toISOString())));
+      query = query.gte("fecha_evento", filter.range.from);
+      query = query.lte("fecha_evento", nextDay.toISOString());
     }
     // Quita caracteres reservados de la sintaxis or() de PostgREST
     const trimmedSearch = String(filter?.search ?? "")

@@ -2,7 +2,6 @@ import React from "react";
 import type { DateRange } from "../../Models/Filtros";
 import type { Ticket } from "../../Models/Tickets";
 import type { TopCategoria } from "../../Models/Dashboard";
-import type { TicketsRepository } from "../../repositories/TicketsRepository/TicketRepository";
 import { getXMonthsBackRange } from "../../utils/Date";
 import { supabase } from "../../Services/Supabase.service";
 
@@ -131,7 +130,7 @@ function aggregateResolutores(resolutores: ResolutorDetalle[]): ResolutorDisponi
     .sort((a, b) => b.totalTickets - a.totalTickets || a.nombre.localeCompare(b.nombre, "es"));
 }
 
-export function useDashboardDisponibilidad(_ticketsSvc: TicketsRepository) {
+export function useDashboardDisponibilidad() {
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [range, setRange] = React.useState<DateRange>(getXMonthsBackRange({ MonthQuantity: 1 }));

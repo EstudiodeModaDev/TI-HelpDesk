@@ -26,14 +26,14 @@ export class PazSalvosService {
             this.siteId = siteId || this.siteId;
             this.listId = listId || this.listId;
         }
-        } catch {}
+        } catch { /* ignorado intencionalmente */ }
     }
 
     private saveCache() {
         try {
         const k = `sp:${this.hostname}${this.sitePath}:${this.listName}`;
         localStorage.setItem(k, JSON.stringify({ siteId: this.siteId, listId: this.listId }));
-        } catch {}
+        } catch { /* ignorado intencionalmente */ }
     }
 
     private async ensureIds() {

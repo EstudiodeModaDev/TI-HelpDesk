@@ -80,6 +80,7 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useConfirm() {
   const ctx = React.useContext(ConfirmCtx);
   if (!ctx) throw new Error("useConfirm must be used within ConfirmProvider");

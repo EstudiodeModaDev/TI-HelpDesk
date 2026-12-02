@@ -629,7 +629,7 @@ export function usePruebas() {
 
       setPruebasRows(all);
       return all;
-    } catch (e: any) {
+    } catch {
       setPruebasRows([]);
       return [];
     } finally {
@@ -685,7 +685,7 @@ export function usePruebas() {
 
         setPruebasPrestamoRows(rows);
         return rows;
-      } catch (e: any) {
+      } catch {
         setPruebasPrestamoRows([]);
         return [];
       } finally {

@@ -565,7 +565,7 @@ function LoggedApp({ user }: { user: User }) {
       const next = !v;
       try {
         localStorage.setItem("sb-collapsed", next ? "1" : "0");
-      } catch {}
+      } catch { /* ignorado intencionalmente */ }
       return next;
     });
   }, []);
@@ -588,7 +588,7 @@ function LoggedApp({ user }: { user: User }) {
         setCollapsed(true);
         try {
           localStorage.setItem("sb-collapsed", "1");
-        } catch {}
+        } catch { /* ignorado intencionalmente */ }
       }
     },
     [navs],
