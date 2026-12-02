@@ -184,7 +184,7 @@ export default function TimeCounter({subtitle = "Cronometra una sesión activa."
    */
   React.useEffect(() => {
     void syncTicketSession();
-  }, [ticket]);
+  }, [ticket ]);
 
   /**
    * Actualiza el contador visual.
