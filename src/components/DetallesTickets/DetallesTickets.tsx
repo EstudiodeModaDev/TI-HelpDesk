@@ -1,3 +1,5 @@
+import EquiposUsuario from "./EquipoUsuario/EquipoUsuario";
+
 import * as React from "react";
 import type { Ticket } from "../../Models/Tickets";
 import "./DetalleTicket.css";
@@ -39,6 +41,7 @@ type ActiveModal =
   | "observador"
   | "fuente"
   | "pausar"
+  | "equipos"
   | null;
 
 export function CaseDetail({ ticket, onVolver, role, onDocumentar }: Props) {
@@ -174,13 +177,26 @@ export function CaseDetail({ ticket, onVolver, role, onDocumentar }: Props) {
               >
                 {showSeg ? "Ocultar seguimiento" : "↗ Seguimiento"}
               </button>
+              {role !== "Usuario" && (
+                <button
+                  type="button"
+                  className="cd-btn"
+                  onClick={() => setActiveModal("equipos")}
+                >
+                  💻 Equipos del usuario
+                </button>
+              )}
+
               {canRecategorizar && (
                 <button
                   type="button"
                   className="cd-btn"
                   onClick={() => setActiveModal("pausar")}
                 >
-                  ⏸ {selected.Estadodesolicitud === "Pausado" ? "Reanudar" : "Pausar"}{" "}
+                  ⏸{" "}
+                  {selected.Estadodesolicitud === "Pausado"
+                    ? "Reanudar"
+                    : "Pausar"}{" "}
                   ticket
                 </button>
               )}
@@ -317,6 +333,16 @@ export function CaseDetail({ ticket, onVolver, role, onDocumentar }: Props) {
             onCancel={closeModal}
             onDone={handlePausado}
           />
+        </ModalShell>
+      )}
+
+      {activeModal === "equipos" && (
+        <ModalShell
+          ariaLabel="Equipos del usuario"
+          title={`Equipos de ${selected.Solicitante ?? selected.CorreoSolicitante}`}
+          onClose={closeModal}
+        >
+          <EquiposUsuario correo={selected.CorreoSolicitante} />
         </ModalShell>
       )}
 
