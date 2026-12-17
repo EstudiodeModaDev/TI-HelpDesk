@@ -102,7 +102,7 @@ openai_api_key = "env(OPENAI_API_KEY)"
 
 # Email testing server. Emails sent with the local dev setup are not actually sent - rather, they
 # are monitored, and you can view the emails that would have been sent from the web interface.
-[inbucket]
+[local_smtp]
 enabled = true
 # Port to use for the email testing server web interface.
 port = 54324
@@ -441,3 +441,14 @@ enabled = true
 verify_jwt = false
 import_map = "./functions/obtener-disponibilidad-hoy/deno.json"
 entrypoint = "./functions/obtener-disponibilidad-hoy/index.ts"
+
+[functions.snipeit-asignar]
+enabled = true
+verify_jwt = false
+import_map = "./functions/snipeit-asignar/deno.json"
+# Uncomment to specify a custom file path to the entrypoint.
+# Supported file extensions are: .ts, .js, .mjs, .jsx, .tsx
+entrypoint = "./functions/snipeit-asignar/index.ts"
+# Specifies static files to be bundled with the function. Supports glob patterns.
+# For example, if you want to serve static HTML pages in your function:
+# static_files = [ "./functions/snipeit-asignar/*.html" ]
