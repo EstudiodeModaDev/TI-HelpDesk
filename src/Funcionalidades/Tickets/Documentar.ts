@@ -31,8 +31,8 @@ const TICKETS_ATTACHMENTS_BUCKET = "ticket-attachments";
 
 export function useDocumentarTicket(services: Svc) {
   const { Tickets, Logs, ComprasSvc } = services;
-  const { stopFinishedTicketCounter, getTicketSessions } = useContador();
-  const { attachments } = useRepositories();
+  const {stopFinishedTicketCounter, getTicketSessions, hasAnySession} = useContador()
+  const {attachments} = useRepositories()
   const [state, setState] = useState<FormDocumentarState>({
     resolutor: "",
     correoresolutor: "",
@@ -71,10 +71,11 @@ export function useDocumentarTicket(services: Svc) {
       );
       return;
     }
+
     setSubmitting(true);
     try {
       const soluciones = await Logs.loadLogs({
-        seguimientos_solvi_id_ticket: Number(ticket.ID) ?? 0,
+        seguimientos_solvi_id_ticket: Number(ticket.ID) || 0,
         tipo_accion: "Solucion",
       });
 
@@ -95,6 +96,14 @@ export function useDocumentarTicket(services: Svc) {
         seguimientos_solvi_id_ticket: Number(ticket.ID ?? ""),
         seguimientos_solvi_action_date: new Date(),
       };
+
+      if (tipo === "solucion") {
+        const { exists } = await hasAnySession(Number(ticket.ID ?? 0));
+        if (!exists) {
+          toast.error("No puedes cerrar un ticket sin haber iniciado el contador al menos una vez");
+          throw new Error("Ticket sin sesiones de contador");
+        }
+      }
 
       const createdLog = await Logs.createLog(logPayload);
       // (Opcional) subir archivo si aplica
@@ -117,14 +126,12 @@ export function useDocumentarTicket(services: Svc) {
             created_at: new Date().toISOString(),
             file_name: state.archivo.name,
             id_ticket: Number(ticket.ID),
-            seguimiento_id: Number(createdLog.data?.Id) ?? 0,
-            storage_bucket: TICKETS_ATTACHMENTS_BUCKET,
-          });
-        } catch (e: any) {
-          toast.error(
-            "Algo ha salido mal subiendo el archivo, intentelo de nuevo",
-          );
-          throw new Error("Algo ha salido mal");
+            seguimiento_id: Number(createdLog.data?.Id) || 0,
+            storage_bucket: TICKETS_ATTACHMENTS_BUCKET
+          })
+        } catch {
+          toast.error("Algo ha salido mal subiendo el archivo, intentelo de nuevo")
+          throw new Error("Algo ha salido mal")
         }
       }
       setState({
@@ -148,9 +155,7 @@ export function useDocumentarTicket(services: Svc) {
           FechaCierreReal: new Date(),
         });
 
-        if (ticket.Fuente?.toLocaleLowerCase().trim() === "disponibilidad") {
-          await stopFinishedTicketCounter(ticket, account, getTicketSessions);
-        }
+        await stopFinishedTicketCounter(ticket, account, getTicketSessions);
 
         const casodecompra = await ComprasSvc.getAll({
           filter: `fields/IdCreado eq '${ticket.ID}'`,

@@ -71,27 +71,6 @@ function normalizeText(value: unknown): string {
   return "";
 }
 
-function normalizeBoolean(value: unknown): boolean | undefined {
-  if (typeof value === "boolean") {
-    return value;
-  }
-
-  const normalized = normalizeText(value);
-  if (!normalized) {
-    return undefined;
-  }
-
-  if (["true", "1", "yes", "si", "sí"].includes(normalized)) {
-    return true;
-  }
-
-  if (["false", "0", "no"].includes(normalized)) {
-    return false;
-  }
-
-  return undefined;
-}
-
 function shouldSetResolverActivoFalse(fields: Record<string, unknown>): boolean {
   const disponible = normalizeText(fields.Disponible);
   return disponible === "no disponible" || disponible === "inactivo";

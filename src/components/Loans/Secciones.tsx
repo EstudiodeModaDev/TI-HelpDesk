@@ -41,7 +41,7 @@ const Option = (props: OptionProps<UserOptionEx, false>) => {
   );
 };
 
-export function countLoansByStatus(loans: prestamos[], status: string): number {
+function countLoansByStatus(loans: prestamos[], status: string): number {
   return loans.reduce(
     (count, loan) =>
       loan.Estado.toLocaleLowerCase() === status.toLocaleLowerCase()

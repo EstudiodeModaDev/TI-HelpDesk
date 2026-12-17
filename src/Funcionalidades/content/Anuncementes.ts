@@ -40,7 +40,7 @@ export function useTips(TipsSvc?: TipsService) {
                 setState({Activa: false, Subtitulo: "", TipoAnuncio: "", Title: ""})
             }
         } catch (e: any) {
-
+            console.error("Error guardando tip:", e);
         } finally {
             setLoading(false);
         }
@@ -65,7 +65,7 @@ export function useTips(TipsSvc?: TipsService) {
                 const items = await TipsSvc.getAll();
                 setTips(items);
             }
-        } catch (e: any) {
+        } catch {
             setTips([]);
         } finally {
             setLoading(false);
@@ -81,7 +81,7 @@ export function useTips(TipsSvc?: TipsService) {
                 alert("Se han ajustado los tips")
                 loadTips();
             }
-        } catch (e: any) {
+        } catch {
             setTips([]);
         } finally {
             setLoading(false);

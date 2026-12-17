@@ -64,10 +64,6 @@ export function CaseDetail({ ticket, onVolver, role, onDocumentar }: Props) {
 
   const canRecategorizar = hasRecatRole(role);
   const canReasignar = hasReasignRole(role);
-  const isDisponibilidadTicket =
-    String(selected?.Fuente ?? "")
-      .trim()
-      .toLowerCase() === "disponibilidad";
 
   // Al cambiar de ID de ticket (no en cada refetch), oculta los paneles abiertos.
   React.useEffect(() => {
@@ -273,7 +269,7 @@ export function CaseDetail({ ticket, onVolver, role, onDocumentar }: Props) {
 
         {/* ===== Barra lateral ===== */}
         <aside className="cd-side">
-          {isDisponibilidadTicket && (
+          {(
             <section className="cd-card">
               <TimeCounter
                 subtitle={`Tiempo del ticket #${selected.ID ?? ""}`}

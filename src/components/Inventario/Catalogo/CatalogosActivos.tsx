@@ -12,9 +12,7 @@ import { colorEstadoActivo } from "../../../Funcionalidades/inventario/utils/Act
 
 const PAGE_SIZE = [10, 20, 50, 100];
 
-interface CatalogoActivosProps {}
-
-export default function CatalogosActivos({}: CatalogoActivosProps) {
+export default function CatalogosActivos() {
   const { activosTI } = useRepositories();
   const {
     activos,

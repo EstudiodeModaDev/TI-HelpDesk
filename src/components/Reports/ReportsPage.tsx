@@ -4,6 +4,7 @@ import type { Ticket } from "../../Models/Tickets";
 import { toISODateTimeFlex } from "../../utils/Date";
 import { norm } from "../../utils/Commons";
 import "./Reports.css";
+import MetricasImpactoReport from "./MetricasImpactoReport";
 import { useRepositories } from "../../repositories/repositoriesContext";
 import type { TicketsRepository } from "../../repositories/TicketsRepository/TicketRepository";
 
@@ -269,6 +270,8 @@ export default function ReportsPage() {
 
         <p className={`reports-status reports-status--${state}`}>{message}</p>
       </div>
+
+      <MetricasImpactoReport />
 
       {monthSummaries.length > 0 && (
         <div className="reports-card">

@@ -95,7 +95,7 @@ export function useEscalamiento(correoSolicitante: string, ticketId: string) {
 
             //Setear state
             setState({
-                apellidos: account?.name!,
+                apellidos: account?.name ?? "",
                 cedula: "",
                 centroComercial: tiendaSel?.Centro_x0020_Comercial ?? "",
                 ciudad: tiendaSel?.Title ?? "",
@@ -138,7 +138,7 @@ export function useEscalamiento(correoSolicitante: string, ticketId: string) {
 
                 setCompania(sociedades ?? null);
                 setState({
-                    apellidos: account?.name!,
+                    apellidos: account?.name ?? "",
                     cedula: "",
                     centroComercial: tiendaSel?.Centro_x0020_Comercial ?? "",
                     ciudad: tiendaSel?.Title ?? "",

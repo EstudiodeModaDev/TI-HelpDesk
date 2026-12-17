@@ -221,7 +221,7 @@ export async function getRoleFromSP(
 }
 
 /* =========================
-   3) Resolver combinado (prioriza grupos → luego SP → default)
+   3) Resolver combinado (prioriza SP → luego grupos → default)
    ========================= */
 export async function resolveUserRole({
   graph,
@@ -243,7 +243,15 @@ export async function resolveUserRole({
     .toLowerCase();
   if (!safeEmail) return { role: defaultRole, source: "default" };
 
-  // 1) Grupos (si hay graph)
+  // 1) Lista SP
+  try {
+    const bySp = await getRoleFromSP(usuariosSvc, safeEmail);
+    if (bySp) return bySp;
+  } catch {
+    /* si SP falla, sigue con grupos */
+  }
+
+  // 2) Grupos (si hay graph)
   if (graph) {
     if (singleGroup?.groupId) {
       const byOne = await getRoleFromGroup(
@@ -257,14 +265,6 @@ export async function resolveUserRole({
       const byMany = await getRoleFromGroups(graph, safeEmail, groupRules);
       if (byMany) return byMany;
     }
-  }
-
-  // 2) Lista SP
-  try {
-    const bySp = await getRoleFromSP(usuariosSvc, safeEmail);
-    if (bySp) return bySp;
-  } catch {
-    /* si SP falla, sigue default */
   }
 
   // 3) Default

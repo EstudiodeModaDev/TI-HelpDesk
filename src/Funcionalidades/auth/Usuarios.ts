@@ -117,7 +117,7 @@ export function useUsuarios(usuariosSvc: UsuariosSPService) {
     Disponible: ""
   })
   const [errors, setErrors] = React.useState<FormNewUserErrors>({})
-  const [submitting, setSubmitting] = React.useState<Boolean>(false)
+  const [submitting, setSubmitting] = React.useState<boolean>(false)
 
   // paginación
   const [pageSize, setPageSize] = React.useState<number>(10);

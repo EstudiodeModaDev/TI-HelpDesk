@@ -92,7 +92,7 @@ export function shortName(full: string): string {
   const first = parts[0];                               // primer nombre
   // Buscar dónde empieza el apellido: si hay 4+ tokens, asumimos 2 nombres,
   // apellido empieza en índice 2; si hay 3, apellido empieza en índice 1.
-  let apStart = parts.length >= 4 ? 2 : 1;
+  const apStart = parts.length >= 4 ? 2 : 1;
 
   // Armar el primer apellido incluyendo partículas que lo preceden/unen.
   const ap: string[] = [];

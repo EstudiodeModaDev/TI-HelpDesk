@@ -165,6 +165,7 @@ export interface TicketInsertPayload {
   nombre_resolutor: string | null;
   correo_resolutor: string | null;
   id_resolutor_sharepoint: string | null;
+  tipo_solicitud: "Administrativo" | "Tienda";
 }
 
 export interface TicketRecord extends TicketInsertPayload {

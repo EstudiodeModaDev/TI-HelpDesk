@@ -87,7 +87,7 @@ export class GraphRest {
             detail = txt;
           }
         }
-      } catch {}
+      } catch { /* ignorado intencionalmente */ }
       throw new GraphError(
         res.status,
         `${method} ${path} → ${res.status} ${res.statusText}${detail ? `: ${detail}` : ''}`,
@@ -177,7 +177,7 @@ export class GraphRest {
           try { detail = JSON.parse(txt)?.error?.message ?? JSON.parse(txt)?.message ?? txt; }
           catch { detail = txt; }
         }
-      } catch {}
+      } catch { /* ignorado intencionalmente */ }
       throw new Error(`GET (absolute) ${url} → ${res.status} ${res.statusText}${detail ? `: ${detail}` : ''}`);
     }
 

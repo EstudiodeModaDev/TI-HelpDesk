@@ -3,6 +3,7 @@ import type { Ticket } from "../../../Models/Tickets";
 import type { TicketsRepository } from "../../../repositories/TicketsRepository/TicketRepository";
 import { toGraphDateTime } from "../../../utils/Date";
 import { addHours } from "date-fns";
+import { origenDe } from "./categorizarTickets";
 
 type ExcelRow = Record<string, unknown>;;
 
@@ -113,6 +114,7 @@ function mapRowToTicket(row: ExcelRow, rowNumber: number,): Ticket {
     Estadodesolicitud: normalizeHeader(toText(getCell(row, HEADER_ALIASES.cerrado))) === "si" ? "Cerrado" : "En atención",
     FechaApertura: toGraphDateTime(now),
     FechaMaxima: toDateValue(addHours(new Date(), 8)),
+    tipo_solicitud:origenDe(toText(getCell(row, HEADER_ALIASES.solicitante)) || "")
   }
   return toReturn
   

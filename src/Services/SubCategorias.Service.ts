@@ -38,7 +38,7 @@ export class SubCategoriasService {
         this.siteId = siteId || this.siteId;
         this.listId = listId || this.listId;
       }
-    } catch {}
+    } catch { /* ignorado intencionalmente */ }
   }
 
   private saveCache() {
@@ -48,7 +48,7 @@ export class SubCategoriasService {
         k,
         JSON.stringify({ siteId: this.siteId, listId: this.listId }),
       );
-    } catch {}
+    } catch { /* ignorado intencionalmente */ }
   }
 
   private async ensureIds() {

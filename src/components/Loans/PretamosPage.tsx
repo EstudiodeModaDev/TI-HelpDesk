@@ -14,20 +14,8 @@ import { useActivoPrestamo } from "../../Funcionalidades/inventario/useActivoPre
 import { useRepositories } from "../../repositories/repositoriesContext";
 import type { ActivoTI } from "../../Models/ActivoTI";
 
-export type Tone = "ok" | "warn" | "bad" | "neutral";
+export type { Tone } from "./statusTone";
 export type PrestamosTabKey = "historial" | "pruebas";
-
-export function loanStatusTone(s: string): Tone {
-  if (s === "Cerrado") return "ok";
-  if (s === "Mal") return "bad";
-  return "neutral";
-}
-
-export function deviceStatusTone(s: string): Tone {
-  if (s === "Disponible") return "ok";
-  if (s === "Prestado") return "warn";
-  return "neutral";
-}
 
 export function PrestamosPage() {
   const [activeTab, setActiveTab] =
@@ -98,7 +86,7 @@ export function PrestamosPage() {
     const result = await handleSubmit();
 
     if (result && result.continue) {
-      await createAllPruebas(result.created?.Id!, deviceId);
+      await createAllPruebas(result.created!.Id!, deviceId);
       await iniciarPrestamoActivo(result.created!);
 
       notify(result.created!, equipos);

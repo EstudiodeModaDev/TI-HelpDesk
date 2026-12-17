@@ -14,7 +14,7 @@ export type Inventario = {
     ResponsableSalida?: string;
     CasoSalida?: string;
     Estado?: string;
-    UbicacionAnterior?: String;
+    UbicacionAnterior?: string;
     UbicacionActual?: string;
     Categoria?: string //Propiedad
     AsignadoA?: string;

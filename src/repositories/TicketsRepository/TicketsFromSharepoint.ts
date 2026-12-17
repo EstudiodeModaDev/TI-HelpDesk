@@ -44,14 +44,14 @@ export class TicketsService implements TicketsRepository {
             this.siteId = siteId || this.siteId;
             this.listId = listId || this.listId;
         }
-        } catch {}
+        } catch { /* ignorado intencionalmente */ }
     }
 
     private saveCache() {
         try {
         const k = `sp:${this.hostname}${this.sitePath}:${this.listName}`;
         localStorage.setItem(k, JSON.stringify({ siteId: this.siteId, listId: this.listId }));
-        } catch {}
+        } catch { /* ignorado intencionalmente */ }
     }
 
     private async ensureIds() {
@@ -114,6 +114,7 @@ export class TicketsService implements TicketsRepository {
       MinutosDominicales: f.MinutosDominicales ?? 0,
       MinutosFestivos: f.MinutosFestivos ?? 0,
       MinutosTotales: f.MinutosTotales ?? 0,
+      tipo_solicitud: f.tipo_solicitud
     };
   }
 
@@ -203,7 +204,7 @@ export class TicketsService implements TicketsRepository {
         message: "",
         status: true
       }
-    } catch(e: any){
+    } catch {
       return {
         data: null,
         message: "Ha ocurrido un error creando el ticket",

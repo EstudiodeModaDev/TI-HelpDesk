@@ -13,19 +13,6 @@ function getRequiredEnv(name: string): string {
   return value;
 }
 
-function getFirstAvailableEnv(names: string[]): string {
-  for (const name of names) {
-    const value = Deno.env.get(name)?.trim();
-    if (value) {
-      return value;
-    }
-  }
-
-  throw new Error(
-    `Missing required environment variable. Expected one of: ${names.join(", ")}`,
-  );
-}
-
 function getNumberEnv(name: string, defaultValue: number): number {
   const rawValue = Deno.env.get(name)?.trim();
   if (!rawValue) {

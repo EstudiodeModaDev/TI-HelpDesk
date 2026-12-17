@@ -28,6 +28,7 @@ import { useRepositories } from "../../repositories/repositoriesContext";
 import type { LogRepository } from "../../repositories/LogRepository/LogRespository";
 import type { Holiday } from "../../Models/Holiday";
 import { horasPorANS } from "./utils/ticketConstants";
+import { origenDe } from "./utils/categorizarTickets";
 
 type Svc = {
   Categorias: { getAll: (opts?: any) => Promise<any[]> };
@@ -193,6 +194,7 @@ export function useNuevoTicketForm(services: Svc) {
       CorreoSolicitante: state.solicitante?.value,
       Estadodesolicitud: state.cerrar ? "Cerrado" : "En Atención",
       ANS: ANS,
+      tipo_solicitud: origenDe(state.solicitante?.label ?? "")
     };
 
     // === Crear ticket (usa el servicio inyectado)
@@ -421,6 +423,7 @@ export function useNuevoUsuarioTicketForm(services: Svc) {
         CorreoSolicitante: account?.username,
         Estadodesolicitud: "En Atención",
         Fuente: "Aplicación",
+        tipo_solicitud: origenDe(account?.name)
       };
 
       const ticketCreated = await Tickets?.createTicket(payload);
@@ -491,7 +494,6 @@ export function useNuevoUsuarioTicketForm(services: Svc) {
       }
     } catch (err) {
       console.error("Error en handleSubmit:", err);
-    } finally {
     }
   };
 

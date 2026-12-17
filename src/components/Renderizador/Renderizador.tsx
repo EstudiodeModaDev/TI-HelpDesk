@@ -65,7 +65,6 @@ export default function HtmlContent({
         ref={wrapperRef}
         className={className}
         onClick={onClick}
-        // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: clean }}
       />
       {open && src && createPortal(

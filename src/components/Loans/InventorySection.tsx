@@ -7,7 +7,7 @@ import type {
 } from "../../Models/prestamos";
 import { Badge } from "./Badge";
 import { DataTable } from "./DateTable";
-import { deviceStatusTone } from "./PretamosPage";
+import { deviceStatusTone } from "./statusTone";
 import { DeviceHistoryModal } from "./DeviceHistory";
 import { DeviceTestsModal } from "./DeviceTestModal";
 

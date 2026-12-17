@@ -16,6 +16,7 @@ import { FlowClient } from "../shared/FlowClient";
 import type { FlowToUser } from "../../Models/FlujosPA";
 import { escapeHTML } from "../../utils/Text";
 import { useRepositories } from "../../repositories/repositoriesContext";
+import { origenDe } from "../Tickets/utils/categorizarTickets";
 
 // Flujo de Power Automate que envía los correos de préstamo/devolución
 export const PRESTAMOS_FLOW_URL =
@@ -99,6 +100,7 @@ export function usePrestamos() {
         FechaMaxima: "",
         IdCasoPadre: "",
         Observador: "",
+        tipo_solicitud: origenDe(state.nombreSolicitante)
       });
       await logs?.createLog({
         seguimientos_solvi_actor: "Sistema",
@@ -627,7 +629,7 @@ export function usePruebas() {
 
       setPruebasRows(all);
       return all;
-    } catch (e: any) {
+    } catch {
       setPruebasRows([]);
       return [];
     } finally {
@@ -683,7 +685,7 @@ export function usePruebas() {
 
         setPruebasPrestamoRows(rows);
         return rows;
-      } catch (e: any) {
+      } catch {
         setPruebasPrestamoRows([]);
         return [];
       } finally {

@@ -43,7 +43,7 @@ export class FlowClient {
             try {
               const obj = JSON.parse(raw);
               msg = (obj as any)?.error || (obj as any)?.message || JSON.stringify(obj);
-            } catch {}
+            } catch { /* ignorado intencionalmente */ }
           }
           throw new Error(`Flow ${res.status}: ${msg || "Error invocando el flujo"}`);
         }

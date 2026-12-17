@@ -17,7 +17,7 @@ export function toISODateFlex(v?: string | Date | null): string {
       d = tryIso;
     } else {
       // 2) dd/mm/yyyy [hh[:mm]]
-      const m = /^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2}|\d{4})(?:\s+(\d{1,2})(?::(\d{1,2}))?)?$/.exec(s);
+      const m = /^(\d{1,2})[/-](\d{1,2})[/-](\d{2}|\d{4})(?:\s+(\d{1,2})(?::(\d{1,2}))?)?$/.exec(s);
       if (m) {
         const [, dd, mm, yy, hh = '0', mi = '0'] = m;
         const year = yy.length === 2 ? Number(`20${yy}`) : Number(yy);
@@ -65,7 +65,7 @@ export function parseDateFlex(v?: string | Date | null): Date | null {
   if (!Number.isNaN(attempt.getTime())) return attempt;
 
   // 2) dd/mm/yyyy [hh[:mm]]
-  const m = /^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2}|\d{4})(?:\s+(\d{1,2})(?::(\d{1,2}))?)?$/.exec(s);
+  const m = /^(\d{1,2})[/-](\d{1,2})[/-](\d{2}|\d{4})(?:\s+(\d{1,2})(?::(\d{1,2}))?)?$/.exec(s);
   if (m) {
     const [, dd, mm, yy, hh = '0', mi = '0'] = m;
     const year = yy.length === 2 ? Number(`20${yy}`) : Number(yy);
@@ -108,7 +108,7 @@ export function toGraphDateTime(
   try {
     const iso = (v as any).toISOString?.();
     if (typeof iso === "string" && iso) return iso;
-  } catch {}
+  } catch { /* ignorado intencionalmente */ }
 
   const d = new Date(v as any);
   return Number.isNaN(d.getTime()) ? undefined : d.toISOString();
@@ -146,7 +146,7 @@ export function toGraphDateOnly(
   try {
     const iso = (v as any).toISOString?.();
     if (typeof iso === "string" && iso) return iso.slice(0, 10); // fecha desde UTC
-  } catch {}
+  } catch { /* ignorado intencionalmente */ }
 
   const d = new Date(v as any);
   if (Number.isNaN(d.getTime())) return undefined;
@@ -157,7 +157,7 @@ export function toGraphDateOnly(
     : `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 }
 
-export function toDate(d: string | Date){(d instanceof Date ? d : new Date(d))};
+export function toDate(d: string | Date): Date { return d instanceof Date ? d : new Date(d); }
 
 export const formatYYYYMMDD = (d: Date) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 

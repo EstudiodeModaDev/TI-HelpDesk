@@ -25,7 +25,7 @@ export type Ticket = {
   MinutosFestivos?: number
   MinutosTotales?: number
   FechaPausa?: string | null;
-
+  tipo_solicitud: string
 };
 
 export type FormRecategorizarState = {

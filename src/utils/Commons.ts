@@ -17,7 +17,7 @@ function loadCache(
     const k = `sp:${hostname}${sitePath}:${listName}`;
     const raw = localStorage.getItem(k);
     if (raw) return JSON.parse(raw) as Partial<EnsureIdsResult>;
-  } catch {}
+  } catch { /* ignorado intencionalmente */ }
   return {};
 }
 
@@ -33,7 +33,7 @@ function saveCache(
     if (!siteId || !listId) return;
     const k = `sp:${hostname}${sitePath}:${listName}`;
     localStorage.setItem(k, JSON.stringify({ siteId, listId }));
-  } catch {}
+  } catch { /* ignorado intencionalmente */ }
 }
 
 export async function ensureIds(
@@ -154,8 +154,8 @@ export const sortByPath = (
   const nullMul = nulls === "first" ? -1 : 1;
 
   return (a: any, b: any) => {
-    let va = getByPath(a, path);
-    let vb = getByPath(b, path);
+    const va = getByPath(a, path);
+    const vb = getByPath(b, path);
 
     const aNull = va == null || va === "";
     const bNull = vb == null || vb === "";
